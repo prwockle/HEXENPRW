@@ -1,0 +1,107 @@
+// Adds "Hexen Prwockle Options" (internally WoCoD) to the end of the main Options menu. (The engine's Options menu is protected, so mods
+// extend it with AddOptionMenu instead of replacing it.)
+AddOptionMenu "OptionsMenu"
+{
+	StaticText " "
+	Submenu "Hexen Prwockle Options", "WoCoDOptions"
+}
+
+OptionMenu "WoCoDOptions"
+{
+	Title "Hexen Prwockle Options"
+	StaticText "In co-op the host's choices apply to everyone", 1
+	StaticText " "
+	Option "Infinite Lives", "WoCoD_InfiniteLives", "YesNo"
+	Option "Monster Infighting", "WoCoD_Infighting", "YesNo"
+	Option "Randomize Enemies", "WoCoD_RandomizeEnemies", "YesNo"
+	Option "Shape colour tint (your player colour)", "WoCoD_ShapeTint", "WoCoDTint"
+	StaticText "Randomize Enemies takes effect on maps you enter", 4
+	StaticText "after switching it on, not on the one you are in.", 4
+	StaticText " "
+	StaticText "Your own settings", 1
+	Option "NPC voice acting", "WoCoD_NPCVoice", "OnOff"
+	Submenu "Choose your class (co-op, new characters)", "WoCoDClassPick"
+	StaticText " "
+	Submenu "Wrath of Cronos Options", "WOCOptions"
+}
+
+// Picking a class after the game has opened (zscript\woccod\pick\ClassPick.zs). The numbers are the places in the engine's class list:
+// Wrath of Cronos' six in the order of its KEYCONF, then the Shapeshifter.
+OptionMenu "WoCoDClassPick"
+{
+	Title "Choose your class"
+	StaticText "Your character starts over as the class you pick.", 1
+	StaticText "Go back to keep the one you have.", 1
+	StaticText " "
+	WoCoDClassItem "Fighter", 0
+	WoCoDClassItem "Cleric", 1
+	WoCoDClassItem "Mage", 2
+	WoCoDClassItem "Hunter", 3
+	WoCoDClassItem "Necromancer", 4
+	WoCoDClassItem "Assassin", 5
+	WoCoDClassItem "Shapeshifter", 6
+	StaticText " "
+	StaticText "Also in Options > Hexen Prwockle Options", 4
+}
+
+
+// The class selection screen. This is the engine's own PlayerclassMenu, with one change: the Hexen layout is moved up a little.
+// The engine only keeps the portrait layout if (classes + Random) lines fit in the screen height; with the Shapeshifter there are
+// eight lines and the old layout did not fit, so every class lost its portrait panel.
+ListMenu "PlayerclassMenu"
+{
+	IfGame(Doom, Heretic, Hexen, Strife)
+	{
+		NetgameMessage "$NEWGAME"
+	}
+	IfGame(Chex)
+	{
+		NetgameMessage "$CNEWGAME"
+	}
+
+	IfGame(Doom, Strife, Chex)
+	{
+		StaticTextCentered 160, 15, "$MNU_CHOOSECLASS"
+		Position 48, 63
+		PlayerDisplay 220, 63, "20 00 00", "80 00 40"
+		MouseWindow 0, 220
+	}
+	IfGame(Heretic)
+	{
+		StaticTextCentered 160, 15, "$MNU_CHOOSECLASS"
+		Position 80, 50
+		PlayerDisplay 220, 50, "20 00 00", "80 00 40"
+		MouseWindow 0, 220
+	}
+	IfGame(Hexen)
+	{
+		StaticText 34, 6, "$MNU_CHOOSECLASS"
+		Position 40, 28
+		PlayerDisplay 174, 8, "00 07 00", "40 53 40"
+		MouseWindow 0, 174
+	}
+	// The rest of this menu will be set up based on the actual player definitions.
+}
+
+// The controller's way in (left stick click, key "Hexen Prwockle menu (controller)"): everything the keyboard reaches with I, the shape key and C.
+// D-pad moves, A chooses, B goes back.
+OptionMenu "WoCoDQuickMenu"
+{
+	Title "Hexen Prwockle"
+	StaticText "D-pad: move    A: choose    B: back", 1
+	StaticText " "
+	Command "Equipment window", "woccod_equip_pad"
+	Command "Shape menu (Human is the first entry)", "woccod_shape_menu_pad"
+	Command "RPG stats", "woccod_stats_pad"
+	Command "Continue to the next campaign", "woccod_chain"
+	Submenu "Choose your class (co-op, new characters)", "WoCoDClassPick"
+}
+
+OptionValue "WoCoDTint"
+{
+	0, "Off (the creature's own colours)"
+	1, "Light"
+	2, "Medium"
+	3, "Strong"
+}
+

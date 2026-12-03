@@ -1,0 +1,8 @@
+// The Shapeshifter's class selection panel (Graphics/M_SBOX.png), set up like WoC's own class panels
+// (their P_xWALK1 textures are also drawn at half size: XScale 2, YScale 2).
+Graphic P_SWALK1, 335, 240
+{
+	Patch "M_SBOX", 0, 0
+	XScale 2
+	YScale 2
+}

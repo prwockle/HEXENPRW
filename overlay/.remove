@@ -1,0 +1,5 @@
+# upstream files dropped from the build
+# GoldenToken is now a ZScript class (overlay\zscript\woccod\GoldenToken.zs) so it can stack in co-op
+Decorate/Items/GoldenToken
+# the Everwinter Village (MAP10) track: taken out on request (its MAPINFO line is gone too: overlay\MAPINFO.cod)
+Music/VILLAGE1.ogg

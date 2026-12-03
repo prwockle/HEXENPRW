@@ -1,0 +1,15 @@
+// WoCoD settings. "server" = the host's value is the one everybody plays with (synced in co-op).
+server bool WoCoD_InfiniteLives = true;
+server bool WoCoD_Infighting = true;
+server bool WoCoD_RandomizeEnemies = false;
+// the Shapeshifter debug commands (gainallshapes, resetshapes) work while this is on
+server bool WoCoD_DebugCommands = true;
+// optional: log every blow the Shapeshifter takes and strikes (console / log "L4 DMG", "L4 HIT")
+server bool WoCoD_NetDebug = false;
+// how strongly a Shapeshifter's body is coloured with the player's own colour: 0 off (the creature's own colours), 1 light, 2 medium, 3 strong
+server int WoCoD_ShapeTint = 2;
+// NPC voice acting (villagers, merchants). "user" = every player's own choice: it only changes what that player's machine plays
+user bool WoCoD_NPCVoice = true;
+// set by a launcher when a player answers 0 to the class question: the in-game class menu opens by itself, and the others see that player as a glow until they have
+// chosen. "user" = every machine knows it for each player; "noarchive" = not written to the settings file (the launchers pass 0 or 1 every time)
+user noarchive bool woccod_classpick = false;

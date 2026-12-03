@@ -1,0 +1,117 @@
+Actor BrownSerpentVIEJO {
+	Health 1200
+	Radius 32
+	Height 80
+	Scale 1.02
+	Speed 13
+	PainChance 96
+	PainChance "Convert", 255
+	Mass 640
+	BloodColor "Green"
+	MONSTER
+	+FLOORCLIP
+	+MISSILEMORE
+	+TELESTOMP
+	/*+NODAMAGETHRUST*/
+	SeeSound "DemonSight"
+	AttackSound "DemonAttack"
+	PainSound "DemonPain"
+	DeathSound "DemonDeath"
+	ActiveSound "DemonActive"
+	Obituary "%o was regurgitated by a Plague Serpent."
+	HitObituary "%o was regurgitated by a Plague Serpent."
+	const int ChunkFlags = SXF_TRANSFERTRANSLATION|SXF_ABSOLUTEVELOCITY;
+	const int spread = 24;
+ 	DropItem "Mana1" 256
+	DropItem "Mana2" 128
+	DropItem "Money" 256
+	DropItem "Money" 128	
+	DropItem "Money" 64
+	DropItem "Money" 32
+	DropItem "Money" 16	
+	DropItem "Money1" 32
+    dropitem "ReagentTan" 32
+	Tag "Plague Serpent" //Originally called Brown Serpent as the Vanilla one, it sounded generic for me
+	Species "Revenant"
+	States {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 ACS_NamedExecuteAlways("WOC Monster Init",0,95,WOC_MAXLEVEL)
+		Idle:
+			GDMN AA 10 A_Look
+		Loop
+		See:
+			GDMN ABCD 4 A_Chase
+		Loop
+		Pain:
+			GDMN E 4
+			GDMN E 4 A_Pain
+		Goto See
+		Pain.Morale:
+			TNT1 A 0 A_Changeflag("Frightened", 1)
+			Goto Pain
+		Pain.Convert:
+			TNT1 A 0 A_JumpIfInTargetInventory("Visions",Random(0,4),"ConvertMe")
+			goto Pain
+		ConvertMe:
+			TNT1 A 0 ACS_ExecuteAlways(WOC_VISIONSSCRIPT, 0, 0, 0, 0)
+			goto See
+		Missile:
+			GDMN E 5 A_FaceTarget
+			GDMN F 6 A_FaceTarget
+			GDMN E 0 A_JumpIfCloser(224, "Breath")
+			GDMN G 5 BRIGHT A_CustomMissile("CrawlerPoisonBall",70,0,0,0)
+			GDMN F 4 A_FaceTarget
+			GDMN E 0 A_JumpIfCloser(224, "Breath")
+			GDMN G 5 BRIGHT A_CustomMissile("CrawlerPoisonBall",70,0,0,0)
+			GDMN F 4 A_FaceTarget
+			GDMN E 0 A_JumpIfCloser(224, "Breath")
+			GDMN G 5 BRIGHT A_CustomMissile("CrawlerPoisonBall",70,0,0,0)
+		goto see
+		Breath:
+			GDMN G 0 A_PlaySoundEx("PoisonShroomDeath", auto)
+			GDMN G 0 A_FaceTarget
+			TNT1 A 0 A_CustomMissile("CrawlerPoisonCloud", 70, 0, random(-spread, spread), CMF_CHECKTARGETDEAD)
+			GDMN G 2 bright A_CustomMissile("CrawlerPoisonCloud", 70, 0, random(-spread, spread), CMF_CHECKTARGETDEAD)
+			TNT1 A 0 A_CustomMissile("CrawlerPoisonCloud", 70, 0, random(-spread, spread), CMF_CHECKTARGETDEAD)
+			GDMN G 2 bright A_CustomMissile("CrawlerPoisonCloud", 70, 0, random(-spread, spread), CMF_CHECKTARGETDEAD)
+			TNT1 A 0 A_CustomMissile("CrawlerPoisonCloud", 70, 0, random(-spread, spread), CMF_CHECKTARGETDEAD)
+			GDMN G 2 bright A_CustomMissile("CrawlerPoisonCloud", 70, 0, random(-spread, spread), CMF_CHECKTARGETDEAD)
+		goto See
+		Melee:
+			GDMN E 5 A_FaceTarget
+			GDMN F 7 A_FaceTarget
+			GDMN G 5 A_CustomMeleeAttack(ACS_NamedExecuteWithResult("WOC Monster Damage Scale",ACTIVATOR,FRandom(8,28)), "", "", "Physical")
+		Goto See
+		Death:
+			GDMN H 6 A_SpawnItemEx("GIBBER", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR)
+			GDMN I 0 A_SpawnItemEx("CrawlerChunk1", 0,0,45, 1+(random[DemonChunks](0,255)*0.015625),
+						   1+(random[DemonChunks](0,255)*0.015625), ChunkFlags, 90)
+			GDMN I 0 A_SpawnItemEx("CrawlerChunk2", 0,0,45, 1+(random[DemonChunks](0,255)*0.015625),
+						   1+(random[DemonChunks](0,255)*0.015625), ChunkFlags, 270)
+			GDMN I 0 A_SpawnItemEx("CrawlerChunk3", 0,0,45, 1+(random[DemonChunks](0,255)*0.015625),
+						   1+(random[DemonChunks](0,255)*0.015625), ChunkFlags, 270)
+			GDMN I 0 A_SpawnItemEx("CrawlerChunk4", 0,0,45, 1+(random[DemonChunks](0,255)*0.015625),
+						   1+(random[DemonChunks](0,255)*0.015625), ChunkFlags, 270)
+			GDMN I 6 A_SpawnItemEx("CrawlerChunk5", 0,0,45, 1+(random[DemonChunks](0,255)*0.015625),
+						   1+(random[DemonChunks](0,255)*0.015625), ChunkFlags, 270)
+			GDMN J 1
+			GDMN J 6 A_Scream
+			GDMN K 6 A_NoBlocking
+			GDMN L 6  A_QueueCorpse
+			GDMN MNO 6
+			GDMN P -1
+		Stop
+		Raise:
+			TNT1 A 0 ACS_NamedExecuteAlways("WOC Monster Init", 0, 95, 0)
+			GDMN PONMLKJIH 5
+		Goto See
+	}
+}
+
+
+
+
+
+
+

@@ -1,0 +1,12 @@
+// No "bling" when a conversation window opens or when you pick an answer.
+//
+// Opening a conversation with someone (the villagers, the Soldier, the Monk, Arabelle...) and every answer you pick played Hexen's "Chat" sound (lump CHAT3, about 1.3 seconds), which drowned the first
+// words of a recorded voice. The sound is made empty (dsempty is the engine's own empty sound).
+//
+// "Chat" is also what these names were aliases of in Hexen, so they would have gone silent with it; they are pointed straight at the original sound (the conversation does not use these
+// names, only "Chat" itself, so the multiplayer chat message beep and the prompt sound stay without the bling).
+// Map scripts that play "Chat" by name are quiet as well.
+Chat dsempty
+misc/chat chat3
+misc/chat2 chat3
+menu/prompt chat3

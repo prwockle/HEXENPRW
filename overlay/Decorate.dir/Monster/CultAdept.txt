@@ -1,0 +1,131 @@
+Actor CultAdept
+{
+	Health 125
+	Radius 20
+	Height 56
+	Speed 10
+	Scale 0.875
+	PainChance 200
+	Monster
+	DamageFactor 0.5
+	+FLOORCLIP
+	Dropitem "ArtiEmptyFlask" 64
+	DropItem "Money" 128
+    DropItem "Money" 64
+    DropItem "Money" 32
+    DropItem "Money" 16
+	DropItem "ChestKey" 2	
+	DropItem "Armour8" 1		
+	SeeSound "monster/culsit" 
+	AttackSound "monster/culatk" 
+	PainSound "monster/culpai" 
+	DeathSound "monster/culdth" 
+	ActiveSound "monster/culact"
+	Obituary "%o succumbed to a cult adept's magic."
+	PainChance "Convert", 255
+	Tag "Cult Adept"
+	Species "ChaingunGuy"
+	/*+NODAMAGETHRUST*/
+	+MISSILEMORE
+	+MISSILEEVENMORE
+	States
+	{
+	Spawn:
+		TNT1 A 0
+		TNT1 A 0 ACS_NamedExecuteAlways("WOC Monster Init", 0, 56, 0)//increase health on higher difficulties
+	Idle:
+		CULT AB 10 A_Look
+		Loop
+		Sleeping:
+	TNT1 A 0 A_JumpIfInventory("PowerSleep",1,1)
+	Goto Idle
+	CULT AB 10
+	Loop
+	See:
+		CULT A 2 A_Chase
+		CULT A 3 A_Chase
+		CULT B 2 A_Chase
+		CULT B 3 A_Chase
+		CULT C 2 A_Chase
+		CULT C 3 A_Chase
+		CULT D 2 A_Chase
+		CULT D 3 A_Chase
+		Loop
+	Pain.Morale:
+			TNT1 A 0 A_Changeflag("Frightened", 1)
+			Goto Pain
+	Pain.Convert:
+		TNT1 A 0 A_JumpIfInTargetInventory("Visions",Random(0,5),"ConvertMe")
+		goto Pain
+	ConvertMe:
+		TNT1 A 0 ACS_ExecuteAlways(WOC_VISIONSSCRIPT,0,0,0,0)
+		goto See
+	Missile:
+		TNT1 A 0 A_JumpIfInventory ("GloomCur", 1, "See")
+		CULT E 8 A_FaceTarget
+		TNT1 A 0 A_Jump(144, "Faster")
+		CULT F 0 Bright A_CustomMissile ("CultAdeptShot",40,-5,0,1,0)
+		CULT F 0 Bright A_CustomMissile ("CultAdeptShot",40,5,0,1,0)
+		CULT F 8 Bright A_PlaySound("monster/culatk")
+		Goto See
+	Faster:
+		TNT1 A 0 A_JumpIfInventory ("GloomCur", 1, "See")
+		TNT1 A 0 A_CustomMissile ("CultAdeptShot",40,-5,0,1,0)
+		TNT1 A 0 A_CustomMissile ("CultAdeptShot",40,5,0,1,0)
+		CULT F 5 Bright A_PlaySound("monster/culatk")
+		CULT E 3 A_FaceTarget
+		TNT1 A 0 A_JumpIfInventory ("GloomCur", 1, "See")
+		TNT1 A 0 A_CustomMissile ("CultAdeptShot",40,-5,0,1,0)
+		TNT1 A 0 A_CustomMissile ("CultAdeptShot",40,5,0,1,0)
+		CULT F 5 Bright A_PlaySound("monster/culatk")
+		CULT E 3 A_FaceTarget
+		TNT1 A 0 A_JumpIfInventory ("GloomCur", 1, "See")
+		TNT1 A 0 A_CustomMissile ("CultAdeptShot",40,-5,0,1,0)
+		TNT1 A 0 A_CustomMissile ("CultAdeptShot",40,5,0,1,0)
+		CULT F 5 Bright A_PlaySound("monster/culatk")
+		Goto See
+	Pain:
+	TNT1 A 0 A_SetInventory("SleepDuration",0)
+		CULT G 3
+		CULT G 3 A_Pain
+		Goto See
+	Death:
+		CULT H 6
+		CULT I 6 A_PlayerScream
+		CULT JK 6
+		CULT L 6 A_NoBlocking
+		CULT M -1
+		Stop 
+	XDeath:
+		CULT N 6
+		CULT O 6 A_PlayerScream
+		CULT P 6 A_NoBlocking
+		CULT QRSTUV 5
+		CULT W -1		
+		Stop 										
+	Raise:
+		CULT M 0 A_ChangeFlag("NoPain",0)
+		CULT M 5 ACS_NamedExecuteAlways("WOC Monster Init", 0, 56,0)
+		CULT LKJIH 5
+		Goto See
+	Burn:
+		FDTH G 5 Bright A_PlaySound("*burndeath")
+		FDTH H 4 Bright A_Scream
+		FDTH I 5 Bright
+		FDTH J 4 Bright
+		FDTH K 5 Bright
+		FDTH L 4 Bright
+		FDTH M 5 Bright
+		FDTH N 4 Bright
+		FDTH O 5 Bright
+		FDTH P 4 Bright
+		FDTH Q 5 Bright
+		FDTH R 4 Bright
+		FDTH S 5 Bright A_NoBlocking
+		FDTH T 4 Bright
+		FDTH U 5 Bright
+		FDTH V 4 Bright
+		Stop
+	}
+}
+

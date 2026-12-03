@@ -1,0 +1,30 @@
+# The names shown over the conversations (the gold name tag above the text of a conversation window). The build puts them into the dialogue of the map (tools\voicelib.ps1), so every page of that person says the new name.
+# Plain ASCII please. Format:   <map> | <actor class> | <name>
+#   The map matters: the same actor class is a different person in another map (Villager11 is the Stoic Guard in Everwinter Village (MAP10) and Aaladorn in the Merchant Cave (MAP08)).
+#   The colour of the old tag is kept (the name is gold, like SOLDIER and MONK were).
+# The file ids of the voice recordings (voice\...) are NOT names: they stay villager01_1, cave_monk_1 ....
+
+# ---- Everwinter Village (MAP10)
+MAP10|Barman|Ben the Barkeep
+MAP10|FighterVillager|Cadd
+MAP10|Villager01|Geddin
+MAP10|Villager02|Old Hermit
+MAP10|Villager03|Guard Ricke
+MAP10|Villager04|Sil the Healer
+MAP10|Villager05|Bandan
+MAP10|Villager06|Leal
+MAP10|Villager07|Mandal
+MAP10|Villager08|Prealand
+MAP10|Villager09|Hingalo
+MAP10|Villager11|Stoic Guard Bron
+MAP10|Villager12|Guard Felick
+MAP10|Villager18|Ahlen the Jubilant
+MAP10|Villager23|Oindul
+MAP10|WanderMage|Shuleias
+MAP10|WanderVillager|Walgan
+
+# ---- the Merchant Cave (MAP08)
+# (Villager14 is Aaladorn again after you have killed the Undead Knight Ghosts for him: the map swaps Villager11 for Villager14.)
+MAP08|Villager19|Silenderin the Monk
+MAP08|Villager11|Aaladorn
+MAP08|Villager14|Aaladorn

@@ -1,0 +1,3 @@
+# Overlay files that go into dist/CoD_WoC7_compat.pk3 (the minimum for the ORIGINAL Cult of Despair pk3 to load with WoC 7.x)
+Decorate/Monster/SandStalker.txt
+Decorate/Monster/EarthLich.txt

@@ -1,0 +1,344 @@
+; --- Cluster 1 ---
+map titlemap "TITLE MAP"
+warptrans 0
+next 0
+cluster 1
+sky1 SKY2 0.1
+sky2 SKY3 0.1
+lightning
+allowcrouch
+allowjump
+music "INTRO"
+
+map 1 "SPAURUS FIELD"
+warptrans 2
+next 2
+cluster 1
+sky1 SKY2 20
+sky2 SKY3 20
+lightning
+allowcrouch
+allowjump
+music "OVERWR_1"
+
+map 2 "DIREWOOD CASTLE"
+warptrans 3
+next 3
+cluster 1
+sky1 SKY2 20
+sky2 SKY3 20
+doublesky
+allowcrouch
+allowjump
+music "CASTLE_1"
+
+map 3 "UNDERGROUND CAVE"
+warptrans 4
+next 4
+cluster 1
+sky1 SKY2 20
+sky2 SKYFOG 20
+allowcrouch
+allowjump
+music "CAVE"
+
+
+map 4 "THE SWAMP"
+warptrans 5
+next 5
+cluster 1
+sky1 SKYFOG2 20
+sky2 SKYFOG 60
+doublesky
+fadetable fogmap
+allowcrouch
+allowjump
+music "SWAMP"
+
+map 5 "HIDDEN BASEMENT"
+warptrans 6
+next 6
+cluster 1
+sky1 SKYFOG2 20
+sky2 SKYFOG 60
+doublesky
+allowcrouch
+allowjump
+music "CAVE_3"
+
+map 6 "SWAMP TEMPLE"
+warptrans 7
+next 7
+cluster 1
+sky1 SKYWALL2 0
+sky2 SKYFOG 20
+doublesky
+allowcrouch
+allowjump
+music "CASTLE_2"
+
+map 7 "CROSSBONE GRAVEYARD"
+warptrans 8
+next 8
+cluster 1
+sky1 SKYFOG 20
+lightning
+fadetable fogmap
+allowcrouch
+allowjump
+music "GRAVEYAR"
+
+map 8 "MERCHANT CAVE"
+warptrans 9
+next 9
+cluster 1
+sky1 SKY2 20
+sky2 SKY3 20
+doublesky
+allowcrouch
+allowjump
+music "MERCHANT"
+
+map 9 "GOLDENLEAF VILLAGE"
+warptrans 10
+next 10
+cluster 1
+sky1 SKYWALL2 0
+sky2 SKY2 20
+doublesky
+allowcrouch
+allowjump
+music "VILLAGE2"
+
+map 10 "EVERWINTER VILLAGE"
+warptrans 1
+next 11
+cluster 1
+sky1 SKY2 20
+sky2 SKY3 20
+lightning
+allowcrouch
+allowjump
+// The Everwinter Village track was taken out at the player's request (its file, Music/VILLAGE1.ogg, is dropped by overlay\.remove). The empty name below is on purpose: without a
+// "music" line this map would play Hexen's own MAP10 theme (this block only adds to what the engine already knows about MAP10).
+// build.ps1 changes this line to  music "VILLAGE1"  when the music\ folder holds a track called VILLAGE1 (music\README.txt); without it the village stays silent.
+music ""
+
+map 11 "ABANDONED FORT"
+warptrans 11
+next 12
+cluster 1
+sky1 SKYFOG2 20
+sky2 SKYFOG 60
+doublesky
+allowcrouch
+allowjump
+music "DUNGN_1"
+
+map 12 "GLOOMY PRISON"
+warptrans 12
+next 13
+cluster 1
+sky1 SKYFOG2 20
+sky2 SKYFOG 60
+allowcrouch
+allowjump
+music "PRISON"
+
+map 13 "UNDERGROUND CAVE"
+warptrans 13
+next 14
+cluster 1
+sky1 SKY2 20
+sky2 SKYFOG 20
+allowcrouch
+allowjump
+music "CAVE"
+
+map 14 "BLACK PASSAGE"
+warptrans 14
+next 15
+cluster 1
+sky1 SKYWALL2 0
+sky2 SKY2 20
+doublesky
+allowcrouch
+allowjump
+music "CAVE_4"
+
+map 15 "ROCKY PATHWAY"
+warptrans 15
+next 16
+cluster 1
+sky1 SKYWALL2 0
+sky2 SKY2 20
+doublesky
+allowcrouch
+allowjump
+music "OVERWR_2"
+
+map 16 "THE SEWERS"
+warptrans 16
+next 17
+cluster 1
+sky1 SKYWALL2 0
+sky2 SKY2 20
+doublesky
+allowcrouch
+allowjump
+music "SEWERS"
+
+map 17 "LAIR OF THE BEAST"
+warptrans 17
+next 18
+cluster 1
+sky1 SKY2 20
+sky2 SKY3 20
+allowcrouch
+allowjump
+music "TENSION"
+
+map 18 "HORROR GROTTO"
+warptrans 18
+next 19
+cluster 1
+sky1 SKY2 20
+sky2 SKY3 20
+allowcrouch
+allowjump
+music "SUSPENSE"
+
+map 19 "LONELY DEN"
+warptrans 19
+next 20
+cluster 1
+sky1 SKY2 20
+sky2 SKY3 20
+allowcrouch
+allowjump
+music "SUSPENSE"
+
+map 20 "CULTIST FORTRESS"
+warptrans 20
+next 21
+cluster 1
+sky1 SKY2 20
+sky2 SKY3 20
+allowcrouch
+allowjump
+music "CASTLE_3"
+
+map 21 "THRONE ROOM"
+warptrans 21
+next 22
+cluster 1
+sky1 SKY2 20
+sky2 SKY3 20
+allowcrouch
+allowjump
+music "THRNROOM"
+
+map 22 "BOTTOM OF THE WELL"
+warptrans 22
+next 23
+cluster 1
+sky1 SKY2 20
+sky2 SKY3 20
+allowcrouch
+allowjump
+music "DUNGN_0"
+
+map 23 "GOLDENLEAF GRAVEYARD"
+warptrans 23
+next 24
+cluster 1
+sky1 SKYWALL2 0
+sky2 SKY2 20
+doublesky
+allowcrouch
+allowjump
+music "QUIETZNE"
+
+map 24 "THE WASTELAND"
+warptrans 24
+next 25
+cluster 1
+sky1 SKYWALL 0
+sky2 SKY1 20
+doublesky
+allowcrouch
+allowjump
+music "DESERT_1"
+
+map 25 "WASTELAND TUNNELS"
+warptrans 25
+next 26
+cluster 1
+sky1 SKYWALL 0
+sky2 SKY1 20
+doublesky
+allowcrouch
+allowjump
+music "CAVE_2"
+
+map 26 "DESERT CRYPT"
+warptrans 26
+next 27
+cluster 1
+sky1 SKYWALL 0
+sky2 SKY1 20
+doublesky
+allowcrouch
+allowjump
+music "CRYPT"
+
+map 27 "GREYROCK PRISON"
+warptrans 27
+next 28
+cluster 1
+sky1 SKYWALL 0
+sky2 SKY1 20
+allowcrouch
+allowjump
+music "PRISON"
+
+map 28 "TAEDMORDEN VILLAGE"
+warptrans 28
+next 29
+cluster 1
+sky1 SKYWALL 0
+sky2 SKY1 20
+doublesky
+allowcrouch
+allowjump
+music "VILLAGE3"
+
+map 40 "HERETIC GATE"
+warptrans 40
+next 41
+cluster 1
+sky1 SKY4 20
+sky2 SKY4 20
+allowcrouch
+allowjump
+music "HEREAREN"
+
+map 41 "HERETIC GATE"
+warptrans 41
+next 42
+cluster 1
+sky1 SKY4 20
+sky2 SKY4 20
+allowcrouch
+allowjump
+music "HEREAREN"
+
+map 42 "HERETIC GATE"
+warptrans 42
+next 43
+cluster 1
+sky1 SKY4 20
+sky2 SKY4 20
+allowcrouch
+allowjump
+music "HEREAREN"

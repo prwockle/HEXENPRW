@@ -1,0 +1,97 @@
+# The first-person weapons a Shapeshifter's shapes can hold, and how each one moves.
+# Which shape holds which weapon is overlay\SHAPEWEAPONS.txt (one line per shape: "Ettin = Cleric Mace", or "= none" for no weapon).
+#
+# One block per weapon:
+#   weapon = Name
+#   kind   = melee | ranged      (a melee weapon is shown for the shape's melee blows and lunges, a ranged one for its shots and spells)
+#   ready  = frames              (the pose while you hold it; several frames loop)
+#   fire   = frames              (what it does when the shape attacks)
+# frames are separated by ;  and each frame is   SPRT F tics [x/y] [B] [S]
+#   SPRT F = sprite lump prefix and frame letter (the weapon art already in Wrath of Cronos)     tics = how long it stays (35 per second)
+#   x/y    = screen offset (default 0/32)      B = fullbright      S = the moment the blow lands / the shot leaves (the first S counts)
+# Frames and offsets here are the real ones from Wrath of Cronos' own weapons (the first clean blow or shot of each); add your own art the same way.
+
+weapon = Cleric Mace
+kind = melee
+ready = CMCE A 1
+fire = CMCE B 2 60/20; CMCE B 1 30/33; CMCE B 2 8/45; CMCE C 1 8/45; CMCE D 1 8/45; CMCE E 1 8/45; CMCE E 1 -11/58 S; CMCE F 1 8/45; CMCE F 2 -8/74; CMCE F 1 -20/96; CMCE F 8 -33/160; CMCE A 2 8/75; CMCE A 1 8/65; CMCE A 2 8/60; CMCE A 1 8/55; CMCE A 2 8/50; CMCE A 1 8/45
+
+weapon = Machete
+kind = melee
+ready = KNFX A 1
+fire = KNFX A 1; KNFX B 1; KNFX C 1; KNFG C 1; KNFG D 1; KNFG E 1; KNFG F 1 S; KNFG G 1; KNFG H 1; KNFG I 1
+
+weapon = Spiked Gauntlets
+kind = melee
+ready = FPCH A 1
+fire = FPCH E 1 210/60; FPCH E 1 215/50; FPCH E 1 210/50; FPCH E 1 200/50; FPCH E 1 190/50; FPCH E 1 70/50 S; FPCH E 1 40/50; FPCH E 1 35/60; FPCH E 1 30/70; FPCH E 1 25/82; FPCH E 1 20/95; FPCH E 1 25/110; FPCH A 1 -5/62; FPCH A 1 -5/52; FPCH A 1 -5/42; FPCH A 1 -5/36
+
+weapon = Timon's Axe
+kind = melee
+ready = FAXE A 1
+fire = FAXE B 1 15/32; FAXE B 1 15/52; FAXE C 1 15/32; FAXE D 1 15/52 S; FAXE D 1 10/70; FAXE D 1 -15/100; FAXE E 1 15/32; FAXE E 1 10/54; FAXE A 1 -1/60; FAXE A 1 -1/52; FAXE A 1 -1/44; FAXE A 1 -1/36
+
+weapon = Hammer of Retribution
+kind = melee
+ready = FHMR A 1
+fire = FHMR I 1 5/60; FHMR I 2 5/40; FHMR I 2 5/25; FHMR I 2 5/22; FHMR I 2 5/25; FHMR I 1 5/60 S; FHMR I 1 5/60; FHMR J 1 5/40; FHMR K 1 5/40; FHMR L 1 5/40; FHMR G 1 5/80; FHMR G 1 5/60; FHMR G 1 5/50; FHMR H 1 5/40; FHMR H 1 5/30; FHMR H 1 5/38
+
+weapon = Sickle
+kind = melee
+ready = SCKL A 1
+fire = SCKL A 1 32/32; SCKL A 1 28/32; SCKL A 1 24/32; SCKL B 1 22/32; SCKL B 1 15/32 S; SCKL B 1 10/32; SCKL C 1 12/34; SCKL C 2; SCKL A 2
+
+weapon = Frost Shards
+kind = ranged
+ready = FZS2 A 3 B; FZS2 H 3 B
+fire = FZS2 B 3; FZS2 C 1; FZS2 C 1; FZS2 C 1; FZS2 D 1; FZS2 D 1 -1/35; FZS2 D 1 1/34; FZS2 D 1 2/31; FZS2 D 1 -1/39; FZS2 D 1 1/34; FZS2 E 1 S; FZS2 E 1; FZS2 E 2 -1/35; FZS2 E 2 1/34; FZS2 D 1 -1/31; FZS2 D 1 -1/31; FZS2 B 1; FZS2 B 1; FZS2 A 2; FZS2 A 2
+
+weapon = Aestus
+kind = ranged
+ready = A35T I 2; A35T J 2; A35T K 2; A35T L 2
+fire = A35T M 2; A35T N 2; A35T O 1 S; A35T O 1 1/35; A35T O 1 -1/31; A35T P 1 2/33; A35T P 1 -1/31; A35T Q 1 1/32; A35T Q 1 -1/33
+
+weapon = Sapphire Wand
+kind = ranged
+ready = MWND A 1
+fire = MWND A 1; MWND Q 1; MWND R 1 S; MWND S 3; MWND R 2; MWND Q 2; MWND P 2; MWND A 3
+
+weapon = Skull Staff
+kind = ranged
+ready = SKST B 1
+fire = SKST B 2 B; SKST C 2 B; SKST D 1 B; SKST E 2 B; SKST F 1 B S; SKST F 1 B; SKST E 2 B
+
+weapon = Firestorm
+kind = ranged
+ready = CFLM A 4 B; CFLM B 4 B; CFLM C 4 B
+fire = CFLM A 1 -5/40 B; CFLM A 1 -3/43 B; CFLM D 1 -6/48 B; CFLM D 1 -4/45 B; CFLM D 1 -2/41 B; CFLM D 1 -1/43 B; CFLM E 1 -5/48 B S; CFLM E 1 -3/49 B; CFLM E 1 -1/48 B; CFLM E 1 -2/44 B; CFLM F 1 3/49 B; CFLM F 1 2/41 B; CFLM F 1 3/46 B; CFLM F 1 1/45 B; CFLM E 1 4/48 B; CFLM E 1 2/43 B; CFLM E 1 1/44 B; CFLM E 1 -3/45 B; CFLM G 2 0/50 B; CFLM G 2 0/65 B
+
+weapon = Blunderbuss
+kind = ranged
+ready = BLUN B 1
+fire = BLUN A 1; BLUN C 2 B; BLUN D 1 B S; BLUN D 1 B; BLUN D 1 B; BLUN E 1 B; BLUN E 1 B; BLUN F 2; BLUN G 2; BLUN H 2; BLUN I 2; BLUN J 2; BLUN K 2; BLUN L 2; BLUN M 2; BLUN N 2; BLUN O 2; BLUN P 2; BLUN B 6
+
+weapon = Enchanted Bow
+kind = ranged
+ready = DBOW A 1
+fire = DBOW B 3; DBOW C 3; DBOW D 3; DBOW D 1; DBO7 D 1; DBO7 E 1 S; DBOW E 4; DBOW F 4; DBOW B 4; DBOW A 4
+
+weapon = Impaler Crossbow
+kind = ranged
+ready = IBOW A 8; IBOW G 4; IBOW H 4
+fire = IBOW B 1 S; IBOW B 4 0/50; IBOW B 3 0/47; IBOW C 4 0/43; IBOW D 3 0/37; IBOW E 3 0/33; IBOW F 2; IBOW I 2; IBOW A 4; IBOW G 4; IBOW A 4; IBOW H 4
+
+weapon = Lich Staff
+kind = ranged
+ready = LICS A 1
+fire = LIC3 B 1 -2/36 B; LIC3 B 1 -1/38 B; LIC3 B 2 1/39 B; LIC3 C 2 -2/40 B; LIC3 C 2 1/41 B; LIC3 C 2 -1/43 B; LIC3 D 1 2/45 B; LIC3 D 1 1/47 B; LIC3 E 1 0/50 B S; LIC3 E 1 0/47 B; LIC3 D 1 0/44 B; LIC3 D 1 0/42 B; LIC3 D 1 0/41 B; LIC3 C 1 0/39 B; LIC3 C 1 0/37 B; LIC3 C 1 0/36 B; LIC3 B 2 0/35 B; LIC3 B 2 0/33 B; LICS A 6
+
+weapon = Fist Punch
+kind = melee
+ready = FPCH A 1
+fire = FPCH B 5 5/40; FPCH C 4 5/40; FPCH D 4 5/40 S; FPCH C 4 5/40; FPCH B 5 5/40
+
+weapon = Bruiser Claws
+kind = melee
+ready = BHND A 1 B
+fire = BHND B 3 B; BHND C 3 B; BHND D 2 B; BHND E 2 B S; BHND F 1 B; BHND F 1 B; BHND F 1 B; BHND G 1 B; BHND H 1 B

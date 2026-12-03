@@ -1,0 +1,2 @@
+STARTUPTITLE = "Hexen: Wrath of Cronos V7 + Cult of Despair V4 (Prwockle Mod)"
+STARTUPCOLORS = "CD 85 3F", "80 00 00" // Brown text, Red background

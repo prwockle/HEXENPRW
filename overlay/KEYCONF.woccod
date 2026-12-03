@@ -1,0 +1,42 @@
+// Shapeshifter class (appears on the class selection screen) and its keys
+AddPlayerClass ShapeshifterPlayer
+
+addkeysection "Hexen Prwockle" WoCoDKeys
+	// the original "Show RPG Menu" key (C) now opens the character screen (the shop is still closed by the original script)
+	alias viewStats "event woccod_char"
+	addmenukey "Shape menu (Human is the first entry)" woccod_shape
+	addmenukey "Equipment window" woccod_equip
+	// the shape key only opens the menu: Human is the first entry of the list. woccod_shape_menu is the old name of the same key,
+	// kept as an alias so a binding made to it still works.
+	alias woccod_shape "event shape_key"
+	alias woccod_shape_menu "event shape_menu"
+	alias woccod_equip "event equip_menu"
+	defaultbind I woccod_equip
+	defaultbind V woccod_shape
+
+	// Game controller. They get commands of their own (the same actions under other names) because "defaultbind" does nothing
+	// for a command that is already bound to a key, and the keyboard keys above usually are. They show up in Customize Controls
+	// as "(controller)" rows, so they can be changed there.
+	//   Left stick click (L3): the WoCoD menu (equipment, shape menu, RPG stats). The only pad input the engine leaves
+	//   free on a new profile, so it always works.
+	//   D-pad Up / Left / Right: shortcuts for the same things. "defaultbind" only takes a key that is free, and a NEW profile
+	//   already has the engine's own actions on them (inventory previous / next on Left / Right, weapon slot 1 on Up), so these
+	//   three apply on profiles where those keys were cleared (or are rebound in Customize Controls).
+	addmenukey "Continue to the next campaign" woccod_chain
+	alias woccod_chain "event chain_prompt"
+	addmenukey "Hexen Prwockle menu (controller)" woccod_pad_menu
+	addmenukey "Equipment window (controller)" woccod_equip_pad
+	addmenukey "Shape menu (controller)" woccod_shape_pad
+	alias woccod_pad_menu "openmenu WoCoDQuickMenu"
+	alias woccod_equip_pad "event equip_menu"
+	alias woccod_shape_pad "event shape_key"
+	alias woccod_shape_menu_pad "event shape_menu"
+	alias woccod_stats_pad "viewStats"
+	defaultbind LThumb woccod_pad_menu
+	defaultbind DPadUp woccod_equip_pad
+	defaultbind DPadLeft woccod_shape_pad
+	defaultbind DPadRight woccod_shape_menu_pad
+
+// Debug commands, typed in the console (~): learn every shape / go back to just the Ettin
+alias gainallshapes "event shape_gainall"
+alias resetshapes "event shape_reset"

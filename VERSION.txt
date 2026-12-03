@@ -1,0 +1,4 @@
+Hexen: Wrath of Cronos V7 + Cult of Despair V4 (Prwockle Mod): release package 1.0
+Made: 2026-12-02 20:26
+Built and tested on UZDoom 5.0.3 with Wrath of Cronos 7.0.1 and Cult of Despair 4.1 (see upstream\README.txt for the exact files).
+This package holds source and documentation only; run Setup.bat after putting the original files into upstream\.

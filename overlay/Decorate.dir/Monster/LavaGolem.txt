@@ -1,0 +1,110 @@
+actor LavaGolemVIEJO {
+	obituary "%o was charred by a Lava Golem."
+	health 1000
+	radius 24
+	height 64
+	mass 1000
+	speed 12
+	painchance 96
+	PainChance "Convert", 255
+	seesound "lavdsit"
+	painsound "lavdpain"
+	deathsound "lavddie"
+	activesound "lavdsit"
+	meleerange 72
+	//DamageFactor "Fire", 0.25
+	//DamageFactor "Ice", 1.75
+	DropItem "AccessoryRandomSpawner" 8
+	Dropitem "ArtiOrangeFlask" 64
+	Tag "Lava Golem"
+	MONSTER
+	+NOBLOOD
+	/*+NODAMAGETHRUST*/
+	+DONTMORPH
+	Species "BaronOfHell"
+	states {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 ACS_NamedExecuteAlways("WOC Monster Init", 0, 75, 0)
+		Idle:
+			LAVD H 0 bright A_jump(128,2)    
+			LAVD H 0 bright A_CustomMissile("IceGuyWisp1",70,0) 
+			LAVD H 10 bright A_Look
+		loop
+		See:
+			LAVD A 0 bright A_SpawnItemEx("firestep",0,-5,0)
+			LAVD A 6 bright A_Chase
+			LAVD B 0 bright A_jump(128,1)    
+			LAVD B 0 bright A_CustomMissile("IceGuyWisp1",70,0)
+			LAVD B 6 bright A_Chase
+			LAVD C 0 bright A_SpawnItemEx("firestep",0,5,0)    
+			LAVD C 6 bright A_Chase
+			LAVD D 0 bright A_jump(128,1)
+			LAVD D 0 bright A_CustomMissile("IceGuyWisp2",70,0)    
+			LAVD D 6 bright A_Chase
+		loop
+		Melee:
+			LAVD EF 5 bright A_facetarget
+			LAVD G 0 bright A_custommissile("PhoenixFX3",49,16,0,1)    
+			LAVD G 2 bright A_custommissile("PhoenixFX3",49,-21,0,1)    
+			LAVD G 0 bright A_custommissile("PhoenixFX3",49,16,0,1)    
+			LAVD G 2 bright A_custommissile("PhoenixFX3",49,-21,0,1)    
+			LAVD G 0 bright A_custommissile("PhoenixFX3",49,16,0,1)    
+			LAVD G 2 bright A_custommissile("PhoenixFX3",49,-21,0,1)    
+			LAVD G 0 bright A_custommissile("PhoenixFX3",49,16,0,1)    
+			LAVD G 2 bright A_custommissile("PhoenixFX3",49,-21,0,1)    
+			LAVD G 0 bright A_custommissile("PhoenixFX3",49,16,0,1)    
+			LAVD G 2 bright A_custommissile("PhoenixFX3",49,-21,0,1)
+		goto melee+2
+		goto see
+		Missile:
+			LAVD E 0 bright A_CustomMissile("firestep",0,-5,0)
+			LAVD E 0 bright A_CustomMissile("firestep",0,5,0)    
+			LAVD EF 5 bright A_FaceTarget
+			LAVD G 0 bright A_CustomMissile("beastball2", 45,-21,0,1)    
+			LAVD G 10 bright A_CustomMissile("beastball2", 45,16,0,1)
+		goto See
+		Pain:
+			LAVD E 3 bright
+			TNT1 A 0 A_PlaySound("lavdpain")
+			LAVD E 3 bright A_Pain
+		goto See
+		Pain.Morale:
+			TNT1 A 0 A_Changeflag("Frightened", 1)
+			Goto Pain
+		Pain.Convert:
+			TNT1 A 0 A_JumpIfInTargetInventory("Visions",Random(0,4),"ConvertMe")
+			goto Pain
+		ConvertMe:
+			TNT1 A 0 ACS_ExecuteAlways(WOC_VISIONSSCRIPT, 0, 0, 0, 0)
+			goto See
+		Death:
+			LAVD S 8 bright A_Scream
+			TNT1 AAAAAAAAA 0 A_SpawnItemEx("LavaDemonSmoke", 0, 0, 24, 2, 0, 2, random(0, 360))
+			LAVD TTTT 2 bright A_CustomMissile("Volcanoblast2", 16, 0, random(0, 360))
+			LAVD UVW 8 bright    
+			LAVD X 8 bright A_NoBlocking
+			LAVD Y 60 bright
+			LAVD Y -1 A_BossDeath
+		stop
+		Raise:
+			TNT1 A 0 ACS_NamedExecuteAlways("WOC Monster Init", 0, 75, 0)
+			LAVD XWVUTS 6
+		Goto See
+	}
+}
+
+
+
+
+Actor CoD_VolcanoTBlast2 : VolcanoTBlast replaces VolcanoTBlast
+{
+	Damage (ACS_NamedExecuteWithResult("WOC Monster Damage Scale",WOCTARGET,FRandom(1,8)))
+	Damagetype "Fire"
+	/*+NODAMAGETHRUST*/
+	Renderstyle Add
+}
+
+
+ 
+     

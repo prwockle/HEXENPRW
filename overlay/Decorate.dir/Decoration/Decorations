@@ -1,0 +1,2890 @@
+actor MrSkullHead //Skull candle from Blood
+{
+  Scale 0.40
+  radius 5
+  height 18
+  -NOGRAVITY
+  -NOLIFTDROP
+  states
+  {
+  Spawn:
+    SKLC ABC 3 Bright
+    Loop
+  }
+}
+
+Actor LeaflessTree1
+{
+	Radius 15
+	Height 90
+	+SOLID
+	States
+	{
+		Spawn:
+			TRE5 B -1
+			Stop
+	}
+}
+
+Actor LeaflessTree2
+{
+	Radius 15
+	Height 160
+	+SOLID
+	States
+	{
+		Spawn:
+			TRE8 A -1
+			Stop
+	}
+}
+
+Actor LeaflessTree3
+{
+	Radius 15
+	Height 160
+	+SOLID
+	States
+	{
+		Spawn:
+			TRE7 B -1
+			Stop
+	}
+}
+
+Actor SmallTree
+{
+	Radius 15
+	Height 90
+	+SOLID
+	States
+	{
+		Spawn:
+			TRE6 B -1
+			Stop
+	}
+}
+
+Actor GnarledTree3
+{
+	Radius 15
+	Height 100
+	+SOLID
+	States
+	{
+		Spawn:
+			TRE9 A -1
+			Stop
+	}
+}
+
+Actor BigLeaflessTree1 //Just for decoration, mustn't be solid
+{
+	Scale 1.5
+	Radius 25
+	States
+	{
+		Spawn:
+			TRSW E -1
+			Stop
+	}
+}
+
+Actor BigLeaflessTree2 //Just for decoration, mustn't be solid
+{
+	Scale 1.5
+	Radius 25
+	States
+	{
+		Spawn:
+			TRSW F -1
+			Stop
+	}
+}
+
+Actor BigLeaflessTree3 //Just for decoration, mustn't be solid
+{
+	Scale 1.25
+	Radius 30
+	States
+	{
+		Spawn:
+			STRE C -1
+			Stop
+	}
+}
+
+actor BurningLog
+{
+	States
+	{
+		Spawn:
+			LOG2 C 0 A_PlaySound("SmallFlames",1,0.6,1,2.5)
+			LOG2 CDE 4 Bright
+			Loop
+	}
+}
+
+ACTOR SeaWeed
+{
+  States
+  {
+  Spawn:
+    CWED AB 12
+    Loop
+  }
+}
+
+ACTOR SeaWeed2
+{
+  States
+  {
+  Spawn:
+    CWED CDEF 12
+    Loop
+  }
+}
+
+ACTOR SeaWeed3
+{
+  States
+  {
+  Spawn:
+    CWED GHIJ 12
+    Loop
+  }
+}
+
+ACTOR FountainWater
+{
+  Radius 2
+  Height 2
+  Scale 0.75
+  RenderStyle Translucent
+  Alpha 0.75
+  +NOBLOCKMAP
+  +NOGRAVITY
+  +MOVEWITHSECTOR
+  States
+  {
+  Spawn:
+	WFOU A 0 A_PlaySound("Ambient8",1,0.6,1,2)
+    WFOU ABCD 3
+    Loop
+  }
+}
+
+ACTOR FountainNukage
+{
+  Radius 2
+  Height 2
+  Scale 0.75
+  RenderStyle Translucent
+  Alpha 0.75
+  +NOBLOCKMAP
+  +NOGRAVITY
+  +MOVEWITHSECTOR
+  States
+  {
+  Spawn:
+	NFOU A 0 A_PlaySound("Ambient8",1,0.6,1,2)
+    NFOU ABCD 3
+    Loop
+  }
+}
+
+ACTOR GreenWallTorch
+{
+  +NOBLOCKMAP
+  +NOGRAVITY
+  +FIXMAPTHINGPOS
+  Radius 2
+  States
+  {
+  Spawn:
+    GWTR ABCDEFGH 5 Bright
+    Loop
+  }
+}
+
+ACTOR DeadEttin
+{
+  Scale 0.85
+  States
+  {
+  Spawn:
+    ETTN Q -1
+    Stop
+  }
+}
+
+ACTOR DrownedSwampEttin
+{
+  Scale 0.85
+  +FLOORCLIP
+  Translation "164:185=186:202"
+  States
+  {
+  Spawn:
+    ETTN Q -1
+    Stop
+  }
+}
+
+ACTOR DeadCentaur
+{
+  Scale 0.9
+  States
+  {
+  Spawn:
+    CENT T -1
+    Stop
+  }
+}
+
+ACTOR DeadChaosSerpent01 //Head
+{
+  Scale 1.02
+  States
+  {
+  Spawn:
+    DECH A -1
+    Stop
+  }
+}
+
+ACTOR DeadChaosSerpent02 //Torso
+{
+  Scale 1.02
+  States
+  {
+  Spawn:
+    DECH B -1
+    Stop
+  }
+}
+
+
+
+ACTOR DeadCrimsonDisciple
+{
+  Radius 5
+  Height 5
+  States
+  {
+  Spawn:
+    CRIM H -1
+    Stop
+  }
+}
+
+ACTOR DeadGorgon
+{
+  Radius 5
+  Height 5
+  States
+  {
+  Spawn:
+    DEGO A -1
+    Stop
+  }
+}
+
+
+ACTOR DeadRazreBlade
+{
+  Radius 5
+  Height 5
+  States
+  {
+  Spawn:
+    CLNK O -1
+    Stop
+  }
+}
+
+
+ACTOR DestroyedGemTurret
+{
+  Radius 5
+  Height 5
+  States
+  {
+  Spawn:
+    GTUR E -1
+    Stop
+  }
+}
+
+ACTOR SkullTree1 //Big brown tree with hanging skulls
+{
+	Radius 40
+	Height 157
+	ProjectilePassHeight -16
+	+SOLID
+	States
+	{
+	Spawn:
+		STRE A -1
+		Stop
+	}
+}
+
+ACTOR SkullTree2 //Big grey tree with hanging skulls
+{
+	Radius 20
+	Height 157
+	ProjectilePassHeight -16
+	+SOLID
+	States
+	{
+	Spawn:
+		STRE B -1
+		Stop
+	}
+}
+
+ACTOR SkullTree3 //Big grey tree with hanging skulls and heads in the wood
+{
+	Radius 20
+	Height 157
+	ProjectilePassHeight -16
+	+SOLID
+	States
+	{
+	Spawn:
+		STRE D -1
+		Stop
+	}
+}
+
+ACTOR GreenGrass
+{
+  Radius 1
+  States
+  {
+  Spawn:
+    SPDC M -1
+    Stop
+  }
+}
+
+ACTOR GreenGrass2
+{
+  Radius 1
+  States
+  {
+  Spawn:
+    SPDC Y -1
+    Stop
+  }
+}
+
+ACTOR GreenBush
+{
+  Radius 1
+  States
+  {
+  Spawn:
+    SPDC W -1
+    Stop
+  }
+}
+
+ACTOR GreenBush2
+{
+  Radius 1
+  States
+  {
+  Spawn:
+    SPDC P -1
+    Stop
+  }
+}
+
+ACTOR GreenBush3
+{
+  Radius 1
+  States
+  {
+  Spawn:
+    PLNT E -1
+    Stop
+  }
+}
+
+ACTOR GreenBush4
+{
+  Radius 1
+  States
+  {
+  Spawn:
+    DS11 A -1
+    Stop
+  }
+}
+
+ACTOR GreenBush5
+{
+  Radius 1
+  States
+  {
+  Spawn:
+    DS35 A -1
+    Stop
+  }
+}
+
+ACTOR GreenBush6
+{
+  Radius 1
+  States
+  {
+  Spawn:
+    ARB2 A -1
+    Stop
+  }
+}
+
+ACTOR GreenBush7
+{
+  Radius 1
+  States
+  {
+  Spawn:
+    ARB3 A -1
+    Stop
+  }
+}
+
+ACTOR GreenBush8
+{
+  Radius 1
+  States
+  {
+  Spawn:
+    ARBX A -1
+    Stop
+  }
+}
+
+ACTOR GreenBush9 //Swamp Plant
+{
+  Radius 1
+  States
+  {
+  Spawn:
+    REED A -1
+    Stop
+  }
+}
+
+ACTOR GreenBush10 //Swamp Plant
+{
+  Radius 1
+  States
+  {
+  Spawn:
+    REED B -1
+    Stop
+  }
+}
+
+ACTOR GreenBush11 //Swamp Plant
+{
+  Radius 1
+  States
+  {
+  Spawn:
+    REED C -1
+    Stop
+  }
+}
+
+ACTOR GreenBush12 //Wasteland Plant
+{
+  Radius 1
+  States
+  {
+  Spawn:
+    PLNT H -1
+    Stop
+  }
+}
+
+ACTOR GreenBush13 //Wasteland Plant
+{
+  Radius 1
+  Scale 0.4
+  States
+  {
+  Spawn:
+    PLNT I -1
+    Stop
+  }
+}
+
+
+actor SwampPlantReplacer : RandomSpawner
+{
+    	DropItem "GreenBush9" 256 120
+		DropItem "GreenBush10" 256 68 
+		DropItem "GreenBush11" 256 68			
+}
+
+ACTOR Flower01
+{
+  Radius 1
+  States
+  {
+  Spawn:
+    FLWR G -1
+    Stop
+  }
+}
+
+ACTOR Flower02
+{
+  Radius 1
+  States
+  {
+  Spawn:
+	FLWR E -1
+    Stop
+  }
+}
+
+ACTOR Flower03
+{
+  Radius 1
+  States
+  {
+  Spawn:
+	FLWR F -1
+    Stop
+  }
+}
+
+ACTOR FlowerPot
+{
+  +SOLID
+  +NOBLOOD
+  +SHOOTABLE
+  Radius 16
+  Height 16
+  Scale 0.85
+  Health 50
+  Mass 200
+  States
+  {
+  Spawn:
+    FLWR A -1
+		Stop
+	Death:
+	    NULL A 0 A_Scream
+		TNT1 AAAA 0 A_CustomMissile ("SFXBrownPieceParticle", 20, 0, random (0, 360), 2, random (40, 80))
+		TNT1 AA 0 A_CustomMissile ("SFXFlowerpot1Part1", 20, 0, random (0, 360), 2, random (40, 80))
+		TNT1 A 0 A_CustomMissile ("SFXFlowerpot1Part2", 20, 0, random (0, 360), 2, random (40, 80))
+		TNT1 A 0 A_CustomMissile ("SFXFlowerpot1Part3", 20, 0, random (0, 360), 2, random (40, 80))
+		TNT1 A 0 A_PlaySound("PotteryExplode")
+		TNT1 A 0
+    stop
+	}
+  }
+  
+ACTOR SmallRock01
+{
+  Radius 1
+  States
+  {
+  Spawn:
+	NROK A -1
+    Stop
+  }
+}
+
+ACTOR SmallRock02
+{
+  Radius 1
+  States
+  {
+  Spawn:
+	NROK B -1
+    Stop
+  }
+}
+
+ACTOR SmallRock03
+{
+  Radius 1
+  States
+  {
+  Spawn:
+	ROK2 A -1
+    Stop
+  }
+}
+
+ACTOR SmallRock04
+{
+  Radius 1
+  States
+  {
+  Spawn:
+	ROK3 A -1
+    Stop
+  }
+}
+
+ACTOR SmallRock05
+{
+  Radius 1
+  States
+  {
+  Spawn:
+	NROK E -1
+    Stop
+  }
+}
+
+ACTOR SmallRock06
+{
+  Radius 1
+  States
+  {
+  Spawn:
+	NROK F -1
+    Stop
+  }
+}
+
+ACTOR SmallRock07
+{
+  Radius 1
+  States
+  {
+  Spawn:
+	NROK G -1
+    Stop
+  }
+}
+
+ACTOR SmallRock08
+{
+  Radius 1
+  States
+  {
+  Spawn:
+	NROK H -1
+    Stop
+  }
+}
+
+ACTOR SmallRock09
+{
+  Radius 1
+  States
+  {
+  Spawn:
+	NROK I -1
+    Stop
+  }
+}
+
+ACTOR SmallRock10
+{
+  Radius 1
+  States
+  {
+  Spawn:
+	NROK J -1
+    Stop
+  }
+}
+
+actor WastelandSmallRock : RandomSpawner
+{
+    	DropItem "SmallRock01" 256 24
+		DropItem "SmallRock02" 256 24
+		DropItem "SmallRock03" 256 24	
+    	DropItem "SmallRock04" 256 24
+		DropItem "SmallRock05" 256 25
+		DropItem "SmallRock06" 256 25
+    	DropItem "SmallRock07" 256 25
+		DropItem "SmallRock08" 256 25
+		DropItem "SmallRock09" 256 30
+    	DropItem "SmallRock10" 256 30
+}
+
+ACTOR Bucket
+{
+  +SOLID
+  +NOBLOOD
+  +SHOOTABLE
+  Scale 0.85
+  Radius 16
+  Height 50
+  Health 50
+  Mass 200
+  +SOLID
+  States
+  {
+  Spawn:
+    BROO B -1
+	Death:
+	    NULL A 0 A_Scream
+		TNT1 AAAA 0 A_CustomMissile ("VasePieceParticles", 20, 0, random (0, 360), 2, random (40, 80))
+		TNT1 AA 0 A_CustomMissile ("VasePieceParticles", 20, 0, random (0, 360), 2, random (40, 80))
+		TNT1 A 0 A_CustomMissile ("VasePieceParticles", 20, 0, random (0, 360), 2, random (40, 80))
+		TNT1 A 0 A_CustomMissile ("VasePieceParticles", 20, 0, random (0, 360), 2, random (40, 80))
+		TNT1 A 0 A_PlaySound("BrokenMetal")
+		TNT1 A 0
+    stop
+  }
+}
+
+ACTOR _Shovel
+{
+  +SOLID
+  +NOBLOOD
+  +SHOOTABLE
+  Scale 0.75
+  Radius 16
+  Height 50
+  Health 50
+  Mass 200
+  +SOLID
+  States
+  {
+  Spawn:
+    SHOV A -1
+	Death:
+	    NULL A 0 A_Scream
+		TNT1 AAAA 0 A_CustomMissile ("VasePieceParticles", 20, 0, random (0, 360), 2, random (40, 80))
+		TNT1 AA 0 A_CustomMissile ("VasePieceParticles", 20, 0, random (0, 360), 2, random (40, 80))
+		TNT1 A 0 A_CustomMissile ("VasePieceParticles", 20, 0, random (0, 360), 2, random (40, 80))
+		TNT1 A 0 A_CustomMissile ("VasePieceParticles", 20, 0, random (0, 360), 2, random (40, 80))
+		TNT1 A 0 A_PlaySound("BrokenMetal")
+		TNT1 A 0
+    stop
+  }
+}
+
+ACTOR _BreakableBarrel //Heretic barrel
+{
+  +SOLID
+  +NOBLOOD
+  +SHOOTABLE
+  Radius 16
+  Height 25
+  Health 50
+  Mass 200
+  Dropitem "Mana1" 25 
+  Dropitem "Mana2" 25 
+  Dropitem "Money" 20 
+  States
+  {
+  Spawn:
+    BARL B -1
+		Stop
+	Death:
+		BARL C 5
+		TNT1 A 0 A_PlaySound("BrokenWood") 
+		TNT1 A 0 A_CustomMissile ("SFXWoodCrateParticles", 30, 0, random (0, 360), 2, random (30, 60))	
+		TNT1 A 0 A_CustomMissile ("SFXWoodCrateParticles2", 30, 0, random (0, 360), 2, random (30, 60))	
+		TNT1 A 0 A_CustomMissile ("SFXWoodCrateParticles", 30, 0, random (0, 360), 2, random (30, 60))	
+		TNT1 A 0 A_CustomMissile ("SFXWoodCrateParticles2", 30, 0, random (0, 360), 2, random (30, 60))			
+		BARL D 5
+		BARL E 5
+		BARL F 1
+		BARL F -1 A_NoBlocking 
+    stop
+	}
+  }
+  
+ACTOR _BreakableHexenBarrel //Hexen barrel
+{
+  +SOLID
+  +NOBLOOD
+  +SHOOTABLE
+  Radius 16
+  Height 32
+  Health 50
+  Mass 200
+  Dropitem "Mana1" 25 
+  Dropitem "Mana2" 25 
+  Dropitem "Money" 20 
+  States
+  {
+  Spawn:
+		ZBAR A -1
+		Stop
+	Death:
+		ZBAR B 1
+		TNT1 A 0 A_PlaySound("BrokenWood") 
+		TNT1 A 0 A_CustomMissile ("SFXWoodCrateParticles", 30, 0, random (0, 360), 2, random (30, 60))	
+		TNT1 A 0 A_CustomMissile ("SFXWoodCrateParticles2", 30, 0, random (0, 360), 2, random (30, 60))	
+		TNT1 A 0 A_CustomMissile ("SFXWoodCrateParticles", 30, 0, random (0, 360), 2, random (30, 60))	
+		TNT1 A 0 A_CustomMissile ("SFXWoodCrateParticles2", 30, 0, random (0, 360), 2, random (30, 60))			
+		ZBAR B 1
+		ZBAR B -1 A_NoBlocking 
+    stop
+	}
+  }
+  
+ ACTOR _ExplosiveHexenBarrel
+{
+  +SOLID
+  +NOBLOOD
+  +SHOOTABLE
+  Radius 16
+  Height 32
+  Health 50
+  Mass 200
+  Dropitem "Mana1" 25 
+  Dropitem "Mana2" 25 
+  Dropitem "Money" 20 
+  States
+  {
+  Spawn:
+		BARL G -1
+		Stop
+	Death:
+		BARL G 1
+		TNT1 A 0 A_PlaySound("BrokenWood") 
+		TNT1 A 0 A_Scream	
+		TNT1 A 0 Bright A_SpawnItemEx ("Kaboom", 0, 0, 28, 0, 0, 0, 0, SXF_TRANSFERPOINTERS)
+		TNT1 A 1 A_Explode(128*0.025*(40+acs_executewithresult(WOC_DECORATE,STATS,CURRENTLEVEL,WOCTARGET)),128)
+		TNT1 A 0 A_CustomMissile ("SFXWoodCrateParticles", 30, 0, random (0, 360), 2, random (30, 60))	
+		TNT1 A 0 A_CustomMissile ("SFXWoodCrateParticles2", 30, 0, random (0, 360), 2, random (30, 60))	
+		TNT1 A 0 A_CustomMissile ("SFXWoodCrateParticles", 30, 0, random (0, 360), 2, random (30, 60))	
+		TNT1 A 0 A_CustomMissile ("SFXWoodCrateParticles2", 30, 0, random (0, 360), 2, random (30, 60))			
+		ZBAR B 1
+		ZBAR B -1 A_NoBlocking 
+    stop
+	}
+  }
+
+actor ZbarrelReplacer : RandomSpawner Replaces Zbarrel
+{
+    	DropItem "_BreakableBarrel" 256 126
+		DropItem "_BreakableHexenBarrel" 256 100 
+		DropItem "_ExplosiveHexenBarrel" 256 30		
+		
+}
+
+ACTOR ArabelleBarrel
+{
+  Radius 16
+  Height 25
+  States
+  {
+  Spawn:
+	TNT1 A 0 A_Jump(1, "Idle") 
+    SKBA A 280
+  Idle:
+    SKBA BCDEFFGGFFGGFFHIJKLM 6 
+	Goto Spawn	
+  }
+}
+
+Actor StalkerStatue
+{
+	Radius 10
+	Height 50
+	+SOLID
+	States
+	{
+		Spawn:
+		 SSUN A -1
+		 Stop
+	}
+}
+
+ACTOR BonePile
+{
+  Radius 24
+  Height 24
+  +SOLID
+  States
+  {
+  Spawn:
+    SBON A -1
+    Stop
+  }
+}
+
+ACTOR SerpentRidersStatue
+{
+  Radius 35
+  Height 125
+  +SOLID
+  States
+  {
+  Spawn:
+    SPSE A -1
+    Stop
+  }
+}
+
+ACTOR EttinStatue
+{
+  Radius 10
+  Height 80
+  +SOLID
+  States
+  {
+  Spawn:
+    ZSTA A -1
+    Stop
+  }
+}
+
+ACTOR CentaurStatue
+{
+  Radius 10
+  Height 80
+  +SOLID
+  States
+  {
+  Spawn:
+    ZSTA B -1
+    Stop
+  }
+}
+
+ACTOR EarthLichStatue
+{
+  Radius 15
+  Height 80
+  +SOLID
+  States
+  {
+  Spawn:
+    ZSTA C -1
+    Stop
+  }
+}
+
+Actor SatyrStatue
+{
+	Radius 15
+	Height 70
+	+SOLID
+	States
+	{
+	Spawn:
+	ZSTA D -1
+	Stop
+	}
+}
+
+ACTOR FleshGargoyleStatue
+{
+  Scale 0.75
+  Radius 20
+  Height 80
+  +SOLID
+  States
+  {
+  Spawn:
+    BGAR X -1
+    Stop
+  }
+}
+
+ACTOR FleshGargoylePedestal
+{
+  Scale 0.75
+  Radius 10
+  Height 30
+  +SOLID
+  States
+  {
+  Spawn:
+    BGAR Z -1
+    Stop
+  }
+}
+
+ACTOR Food01: Health
+{
+  	Game Hexen
+	-COUNTITEM
+	+INVENTORY.ALWAYSPICKUP
+	Inventory.Amount 1
+	Inventory.MaxAmount 500
+	Inventory.PickupMessage "You eat some food"
+	Inventory.PickupSound "PigAttack"
+  Scale 0.5
+  Radius 5
+  Height 10
+  States
+  {
+  Spawn:
+    WSPR A -1
+		Stop
+  }
+}
+
+ACTOR Food02: Health
+{
+  	Game Hexen
+	-COUNTITEM
+	+INVENTORY.ALWAYSPICKUP
+	Inventory.Amount 1
+	Inventory.MaxAmount 500
+	Inventory.PickupMessage "You eat some food"
+	Inventory.PickupSound "PigAttack"
+  Scale 0.5
+  Radius 5
+  Height 10
+  States
+  {
+  Spawn:
+    WSPR B -1
+    Stop
+  }
+}
+
+ACTOR Food03: Health
+{
+  	Game Hexen
+	-COUNTITEM
+	+INVENTORY.ALWAYSPICKUP
+	Inventory.Amount 1
+	Inventory.MaxAmount 500
+	Inventory.PickupMessage "You eat some food"
+	Inventory.PickupSound "PigAttack"
+  Scale 0.5
+  Radius 5
+  Height 10
+  States
+  {
+  Spawn:
+    WSPR C -1
+    Stop
+  }
+}
+
+ACTOR Food04: Health
+{
+  	Game Hexen
+	-COUNTITEM
+	+INVENTORY.ALWAYSPICKUP
+	Inventory.Amount 1
+	Inventory.MaxAmount 500
+	Inventory.PickupMessage "You eat some food"
+	Inventory.PickupSound "PigAttack"
+  Scale 0.5
+  Radius 5
+  Height 10
+  States
+  {
+  Spawn:
+    WSPR D -1
+    Stop
+  }
+}
+
+Actor Spikes
+{
+Scale 0.85
+Radius 10
+Height 20
+States
+ {
+ Spawn:
+   SPIK Z -1
+   Stop
+ }
+}
+
+Actor SkullinSpike
+{
++Solid
+Radius 15
+Height 70
+States
+ {
+ Spawn:
+   DS26 A -1
+   Stop
+ }
+}
+
+Actor SkullinSpike2
+{
++Solid
+Radius 15
+Height 70
+States
+ {
+ Spawn:
+   DS25 A -1
+   Stop
+ }
+}
+
+Actor SkullinSpike3
+{
++Solid
+Radius 15
+Height 70
+States
+ {
+ Spawn:
+   DS27 A -1
+   Stop
+ }
+}
+
+Actor BloodPool01
+{
+  Scale 0.90
+  Radius 10
+  +FORCEXYBILLBOARD
+States
+ {
+ Spawn:
+   BLOO X -1
+   Stop
+ }
+}
+
+Actor BloodPool02
+{
+  Scale 0.90
+  Radius 10
+  +FORCEXYBILLBOARD
+States
+ {
+ Spawn:
+   BLOO Y -1
+   Stop
+ }
+}
+
+ACTOR TechLanternSmall
+{
+	Radius 6
+	Height 45
+	+SPAWNCEILING
+	+NOGRAVITY
+	+SOLID
+	States
+	{
+	Spawn:
+		HLMP EFGH 6 Bright
+		Loop
+	}
+}
+
+ACTOR Wolfenstein3DFlowerPot
+{
+	Radius 8
+	Height 60
+	Scale 1.2
+	Health 50
+	+SOLID
+	+NOTARGET
+	+SHOOTABLE
+	+NOBLOOD
+	States
+	{
+	Spawn:
+		WLZ7 B 1
+		WLZ7 B -1
+		Loop
+	Death:
+	    TNT1 A 0
+		TNT1 A 0 A_PlaySound("PotteryExplode")
+		TNT1 AAAAA 0 A_CustomMissile ("VasePlantParticles", 20, 0, random (0, 360), 2, random (40, 80))
+		TNT1 AAAAAAAAAA 0 A_CustomMissile ("VasePieceParticles", 20, 0, random (0, 360), 2, random (40, 80))
+		TNT1 AAAAAAAAAAAAAAAAAAA 0 A_CustomMissile ("VaseDirtParticles", 20, 0, random (0, 360), 2, random (40, 90))
+		TNT1 A 10
+		Stop
+	}
+}
+
+Actor ChairWood
+{
+Health 50
+Scale 1.2
+Height 40
+Radius 8
+Mass 200
+  +SOLID
+  +SHOOTABLE
+  +NOBLOOD
+  +DROPOFF
+  +SLIDESONWALLS
+  +PUSHABLE
+  +TELESTOMP
+  +CANPASS
+  +NOICEDEATH
+
+states
+	{
+	Spawn:
+	    CHR1 A 1
+		CHR1 A -1
+		Stop
+	Death:
+		TNT1 AA 0 A_CustomMissile ("SFXWoodParticle2", 30, 0, random (0, 360), 2, random (30, 60))
+		TNT1 AA 0 A_CustomMissile ("SFXWoodParticle1", 30, 0, random (0, 360), 2, random (30, 60))
+		TNT1 AA 0 A_CustomMissile ("SFXWoodParticle3", 30, 0, random (0, 360), 2, random (30, 60))
+		TNT1 AA 0 A_CustomMissile ("SFXWoodParticle4", 30, 0, random (0, 360), 2, random (30, 60))
+		TNT1 A 0 A_PlaySound("BrokenWood")
+		TNT1 A 0
+		Stop
+	}
+}
+
+Actor StoolWood : ChairWood
+{
+Scale 1
+Height 30
+  States
+  {
+  Spawn:
+    CHAI B -1
+    Stop
+  }
+}
+
+
+ACTOR WhiteWaxCandle
+{
+    Radius 1
+    Height 16
+    +NOBLOCKMAP
+    States
+    {
+    Spawn:
+	WXC2 ABC 5 Bright
+	Loop
+    }
+}
+
+ACTOR ZYellowCandle
+{
+    Radius 1
+    Height 16
+    +NOBLOCKMAP
+    States
+    {
+    Spawn:
+	WCND ABCDE 5 Bright
+	Loop
+    }
+}
+
+ACTOR BuriedSkeleton01
+{
+  Radius 1
+  States
+  {
+  Spawn:
+    SKB1 A -1
+    Stop
+  }
+}
+
+ACTOR BuriedSkeleton02
+{
+  Radius 1
+  States
+  {
+  Spawn:
+    SKB2 A -1
+    Stop
+  }
+}
+
+ACTOR BuriedSkeleton03
+{
+  Radius 1
+  States
+  {
+  Spawn:
+    SKB3 A -1
+    Stop
+  }
+}
+
+ACTOR BuriedSkeleton04
+{
+  Radius 1
+  States
+  {
+  Spawn:
+    SKB4 A -1
+    Stop
+  }
+}
+
+ACTOR BuriedSkeleton05 //Big skull
+{
+  Radius 32
+  Height 45
+  +SOLID
+  States
+  {
+  Spawn:
+    SKB5 A -1
+    Stop
+  }
+}
+
+ACTOR BuriedSkeleton06 //Body skeleton
+{
+  States
+  {
+  Spawn:
+    SKB6 A -1
+    Stop
+  }
+}
+
+
+
+ACTOR SkeletonSpit
+{
+	Radius 32
+	Height 35
+	+SOLID
+	States
+	{
+	  Spawn:
+		SKSP A 0 A_PlaySound("SmallFlames",1,0.6,1,2.5)
+		SKSP ABCD 8 Bright
+		Loop
+	}
+}
+
+ACTOR MysteriousBuriedHand  //???
+{
+	Monster
+	Mass 99999
+	Radius 8
+	Height 25
+	Health 10
+	-COUNTKILL
+    +DONTBLAST	
+	+SHOOTABLE	
+	+LOOKALLAROUND
+	+NOBLOOD
+	Dropitem "Mana1" 64 
+	Dropitem "Mana2" 64 
+	Dropitem "ArtiEmptyFlask" 32
+	Dropitem "Money" 32	
+	Dropitem "GreenBonusPotion" 32		
+  States
+  {
+	Spawn:
+		TNT1 A 0
+	Idle:
+		HAND M 10 A_Look
+		Loop
+	See:
+		HAND M 20
+		HAND ABCDE 8
+		Goto HandUp
+	HandUp:
+		HAND FGHIHG 8
+		Loop
+	Death:
+	    NULL A 0 A_Scream
+		TNT1 A 0 A_CustomMissile ("SFXSkeletonCorpseBit02", 20, 0, random (0, 360), 2, random (40, 80))
+		TNT1 A 0 A_CustomMissile ("SFXSkeletonCorpseBit03", 20, 0, random (0, 360), 2, random (40, 80))
+		TNT1 A 0 A_PlaySound("FireDemonDeath")
+		TNT1 A 0 A_NoBlocking 
+		TNT1 A 0
+    Stop
+	}
+}
+
+ACTOR Crate
+{
+  Health 50
+  Mass 99999
+  Radius 15
+  Height 35
+  +SOLID
+  +SHOOTABLE
+  +NODAMAGETHRUST
+  +DONTBLAST
+  +NOBLOOD
+  Dropitem "Mana1" 25 
+  Dropitem "Mana2" 25 
+  Dropitem "GreenBonusPotion" 20 
+  States
+  {
+  Spawn:
+     _CRT A -1	 
+	 Stop
+		Death:
+		TNT1 AA 0 A_CustomMissile ("SFXWoodCrateParticles", 30, 0, random (0, 360), 2, random (30, 60))
+		TNT1 AA 0 A_CustomMissile ("SFXWoodCrateParticles2", 30, 0, random (0, 360), 2, random (30, 60))
+		TNT1 AA 0 A_CustomMissile ("SFXWoodCrateParticles", 30, 0, random (0, 360), 2, random (30, 60))
+		TNT1 AA 0 A_CustomMissile ("SFXWoodCrateParticles2", 30, 0, random (0, 360), 2, random (30, 60))
+		TNT1 A 0 A_PlaySound("BrokenWood")
+		TNT1 A 0 A_NoBlocking 
+		TNT1 A 0
+		Stop
+	}
+} 
+
+ACTOR CrateAngled: Crate
+{
+  States
+  {
+  Spawn:
+     _CRT B -1	 
+	 Stop
+  }
+}
+
+ACTOR CrateCombo: Crate
+{
+  Height 50
+  Health 80
+  States
+  {
+  Spawn:
+     _CRT C -1	 
+	 Stop
+	 	Death:
+		TNT1 AA 0 A_CustomMissile ("SFXWoodCrateParticles", 30, 0, random (0, 360), 2, random (30, 60))
+		TNT1 AA 0 A_CustomMissile ("SFXWoodCrateParticles2", 30, 0, random (0, 360), 2, random (30, 60))
+		TNT1 AA 0 A_CustomMissile ("SFXWoodCrateParticles", 30, 0, random (0, 360), 2, random (30, 60))
+		TNT1 AA 0 A_CustomMissile ("SFXWoodCrateParticles2", 30, 0, random (0, 360), 2, random (30, 60))
+		TNT1 AA 0 A_CustomMissile ("SFXWoodCrateParticles", 40, 0, random (0, 360), 2, random (15, 75))
+		TNT1 AA 0 A_CustomMissile ("SFXWoodCrateParticles2", 40, 0, random (0, 360), 2, random (15, 75))
+		TNT1 AA 0 A_CustomMissile ("SFXWoodCrateParticles", 40, 0, random (0, 360), 2, random (15, 75))
+		TNT1 AA 0 A_CustomMissile ("SFXWoodCrateParticles2", 40, 0, random (0, 360), 2, random (15, 75))
+		TNT1 A 0 A_PlaySound("BrokenWood")
+		TNT1 A 0 A_NoBlocking 
+		TNT1 A 0
+		Stop
+  }
+}
+
+ACTOR FireImpStatue
+{
+  Radius 1
+  Height 1
+States
+ {
+  Spawn:
+	  _DMS A -1
+   stop
+ }
+}
+
+ACTOR ImpDoll
+{
+  Radius 20
+  Height 9
+  Scale 0.75
+  +SOLID
+  States
+  {
+  Spawn:
+    IMPD A -1
+    Stop
+  }
+}
+
+ACTOR TornCeilingBanner 2236
+{
+  Mass 99999
+  Radius 1
+  Height 1
+  Scale 0.7
+  +NOCLIP  
+  +SPAWNCEILING
+  +NOGRAVITY
+  +NODAMAGETHRUST
+  +DONTBLAST	
+  +RANDOMIZE  
+  States
+  {
+  Spawn:
+     _TBN A 0 A_Jump(128,2)
+     _TBN AAAABBBBCCCDDEEDCCBBB 4
+	 Loop
+  }
+}
+
+//----
+
+ACTOR UnholyBeaconProx
+{
+  Mass 99999
+  Health 999
+  Radius 8
+  Height 55
+  Monster
+  Alpha 1
+  -ISMONSTER
+  -COUNTKILL
+  +NOTARGET
+  +NODAMAGETHRUST
+  +FLOORHUGGER
+  +FLOORCLIP
+  -CANUSEWALLS
+  -NOGRAVITY
+  +NOBLOOD
+  +NODAMAGE
+  +NOTAUTOAIMED
+  +LOOKALLAROUND
+  +DONTBLAST 
+  +INVULNERABLE
+  MeleeDamage 0
+  MeleeRange 90
+  States
+  {
+  Spawn: 
+	 _EVP A 0 A_Look
+	 _EVP A 0 A_JumpIfTargetInsideMeleeRange("Activated")
+     _EVP A 1
+	 Loop
+  See:
+	 _EVP A 0 A_FaceTarget
+	 _EVP A 0 A_JumpIfTargetInsideMeleeRange("Activated")
+     _EVP A 1
+	 Goto Spawn	 
+  Melee:	
+  Activated:
+    _EVP A 0 A_SpawnItem("UnholyBeaconShockwave",0,40,0)
+	_EVP A 0 A_PlaySound("UNHBECLT",5,2.5,0)
+    _EVP A 8
+    _EVP A 0 A_SpawnItem("UnholyBeaconGlow",0,40,0)
+  Glowing:
+    _EVP A 1
+	Loop	 
+  }
+}
+
+ACTOR UnholyBeaconShockwave
+{
+  Radius 1
+  Height 1
+  RenderStyle Add
+  Alpha 0.12
+  +NOCLIP
+  +NOGRAVITY
+  +NODAMAGETHRUST
+  +DONTBLAST 
+  States
+  {
+  Spawn:
+     _EPG A 1
+	 _EPG A 0 A_SetScale(0.5)
+     _EPG A 1
+	 _EPG A 0 A_SetScale(0.7)	 
+     _EPG A 1
+	 _EPG A 0 A_SetScale(0.9)	 
+     _EPG A 1
+	 _EPG A 0 A_SetScale(1.1)	 
+     _EPG A 1	 
+	 Stop
+  }
+}
+
+ACTOR UnholyBeaconGlow
+{
+  Radius 1
+  Height 1
+  RenderStyle Add
+  Alpha 0.5
+  Scale 0.35
+  +NOCLIP
+  +NOGRAVITY
+  +NODAMAGETHRUST
+  +DONTBLAST  
+  States
+  {
+  Spawn:
+     _EPG B 1
+	 TNT1 A 1
+	 Loop
+  }
+}
+
+//----
+
+ACTOR WaterDriping 2225
+{
+	Height 1
+	+NOBLOCKMAP +SPAWNCEILING +NOGRAVITY +FLOAT
+	States
+	{
+	Spawn:
+		CDRP A 20
+		CDRP BC 4
+		TNT1 A 0 A_SpawnItem("BrutalWaterDropOnFloor")
+		TNT1 D 4
+		Loop
+	}
+}
+
+ACTOR BrutalWaterDropOnFloor
+{
+	+NOBLOCKMAP
+	+MISSILE
+	Speed 0
+	Gravity 1.0
+	-NOGRAVITY
+	Radius 1
+	Height 1
+	Mass 1
+	ActiveSound "world/waterdrips"
+	States
+	{
+	Spawn:
+	DRIP H 25
+	Stop
+	Death:
+	    DRIP A 1 //A_PlaySound("DSWDRIP")
+		DRIP BCDEFGH 1
+		TNT1 A 0
+		Stop
+	}
+}
+
+Actor Pitchfork_
+{
+
+	Radius 15
+	Height 30
+	+SOLID
+	States
+	{
+		Spawn:
+			PCFK A -1
+			Stop
+	}
+}
+
+Actor Straw_
+{
+
+	Radius 25
+	Height 55
+	+SOLID
+	States
+	{
+		Spawn:
+			STRW A -1
+			Stop
+	}
+}
+
+ACTOR Locator_
+{
+	RENDERSTYLE TRANSLUCENT
+	Alpha 0.5
+	Radius 5
+	Height 5
+	+NOGRAVITY
+	+NOBLOCKMAP
+	+NOLIFTDROP
+	+NOTARGET
+	+DONTMORPH
+	+DONTSQUASH
+	+NOTELEOTHER
+	+FLOATBOB
+	+NONSHOOTABLE
+	States
+	{
+	Spawn:
+		ARRW A 4 Bright
+		Loop
+	}
+}
+
+ACTOR Locator2_ : Locator_
+{
+	Scale 2
+	States
+	{
+	Spawn:
+		ARRW B 4 Bright
+		Loop
+	}
+}
+
+ACTOR Locator3_
+{
+	RENDERSTYLE TRANSLUCENT
+	Alpha 0.5
+	Radius 5
+	Height 5
+	+FLOATBOB
+	+NOGRAVITY
+	States
+	{
+	Spawn:
+		ARRW C 4 Bright
+		Loop
+	}
+}
+
+ACTOR HeresiarchStatue
+{
+  +SOLID
+   Radius 23
+  Height 72
+  States
+  {
+  Spawn:
+    STAT BCDEFGHIJKLM 3 Bright
+    Loop
+  }
+}
+
+Actor Spiderwebbag
+{
+
+	Radius 25
+	Height 60
+	+SOLID
+	States
+	{
+		Spawn:
+			CHCO A -1
+			Stop
+	}
+}
+
+Actor TownStatue
+{
+
+	Radius 20
+	Height 80
+	+SOLID
+	States
+	{
+		Spawn:
+			SSTU A -1
+			Stop
+	}
+}
+
+actor SpiderMummyItems 2227
+{ 
+	Health 50
+	Radius 16
+	Height 105
+	Scale 0.90
+	Mass 100000
+	+SHOOTABLE
+	+SOLID 
+	+NOGRAVITY
+	+SPAWNCEILING
+  states
+  {
+  Spawn:
+  	MUM1 A -1
+    Stop
+  Death:
+    MUM1 A 1 A_NoGravity
+    MUM1 A 1 A_UnsetSolid
+	MUM1 B 1 A_SpawnItemEx("Flying_Blood",0,0,50)
+	MUM1 B 1 A_SpawnItemEx("Flying_Blood",0,0,50)
+	MUM1 B 1 A_SpawnItemEx("Flying_Blood",0,0,50)
+	MUM1 B 1 A_SpawnItemEX("Mana1",-23,23,+60)
+	MUM1 B 1 A_SpawnItemEX("Mana2",-23,-23,+60)
+	MUM1 B 1 A_SpawnItemEX("Mana1",23,-23,+60)
+	MUM1 B 1 A_SpawnItemEX("Mana2",23,23,+60)
+	MUM1 B -1	
+    Stop
+  }
+}
+
+actor SpiderMummyItems2 2230
+{ 
+	Health 50
+	Radius 16
+	Scale 0.90
+	Height 105
+	Mass 100000
+	+SHOOTABLE
+	+SOLID 
+	+NOGRAVITY
+	+SPAWNCEILING
+  states
+  {
+  Spawn:
+  	MUM1 A -1
+    Stop
+  Death:
+    MUM1 A 1 A_NoGravity
+    MUM1 A 1 A_UnsetSolid
+	MUM1 B 1 A_SpawnItemEx("Flying_Blood",0,0,50)
+	MUM1 B 1 A_SpawnItemEx("Flying_Blood",0,0,50)
+	MUM1 B 1 A_SpawnItemEx("Flying_Blood",0,0,50)
+	MUM1 B 1 A_SpawnItemEX("GreenBonusPotion",-23,23,+60)
+	MUM1 B 1 A_SpawnItemEX("YellowMagickMana",-23,-23,+60)
+	MUM1 B 1 A_SpawnItemEX("GreenBonusPotion",23,-23,+60)
+	MUM1 B 1 A_SpawnItemEX("YellowMagickMana",23,23,+60)
+	MUM1 B -1	
+    Stop
+  }
+}
+
+ACTOR CocoonWithHead 2228
+{
+	Radius 26
+	Height 49
+	+SOLID
+	+SPAWNCEILING
+	+NOGRAVITY
+	States
+	{
+	Spawn:
+		COCH A -1
+		stop
+	}
+}
+
+ACTOR TargetDummy
+{
+  Radius 16
+  Height 60
+  scale 0.7
+  Mass 99999
+  +SOLID
+  -COUNTKILL
+  +INVULNERABLE 
+  +DONTBLAST 
+  +NEVERTARGET
+  Monster
+  States
+  {
+  Spawn:
+    TARG A -1
+   stop
+  }
+}
+
+Actor _Bonfire
+{height 0
+ States
+  {
+  Spawn:
+    BONF A 0 A_PlaySound("SmallFlames",1,0.6,1,2.5)
+    BONF ABC 6 Bright
+    Loop
+  }
+}
+
+ACTOR FishSkeleton
+{
+Scale 0.40
+  States
+  {
+  Spawn:
+    DPNZ A -1
+    Stop
+  }
+}
+
+ACTOR MineCart
+{
+	Radius 15
+	Height 27
+	Scale 1.1
+  +SOLID
+  States
+  {
+  Spawn:
+    CRT1 A -1
+   stop
+  }
+}
+
+ACTOR BowStanding
+{
+  Radius 4
+  Height 80
+
+
+  ProjectilePassHeight -16
+
+  States
+  {
+  Spawn:
+    BOWT A -1
+   stop
+  }
+}
+
+ACTOR WindyFlag
+{
+Radius 15
+Height 60
+  +SOLID
+  States
+  {
+  Spawn:
+    WDFL ABCD 6
+    Loop
+  }
+}
+
+ACTOR TreeLeavesMassive 2229
+{
+	Scale 0.75
+	Radius 26
+	Height 49
+	+SPAWNCEILING
+	+NOGRAVITY
+	States
+	{
+	Spawn:
+		TRJ1 B -1
+		stop
+	}
+}
+
+Actor CreepySkeleton01 //Spooky!
+{
+	+NOGRAVITY
+ States
+  {
+  Spawn:
+    CRSK A -1
+    Stop
+  }
+}
+
+Actor CreepySkeleton02 //Spooky!
+{
+	+NOGRAVITY
+ States
+  {
+  Spawn:
+    CRSK B -1
+    Stop
+  }
+}
+
+Actor CreepySkeleton03 //Spooky!
+{
+	+NOGRAVITY
+ States
+  {
+  Spawn:
+    CRSK C -1 Bright
+    Stop
+  }
+}
+
+Actor CreepySkeleton04 //Spooky!
+{
+ Scale 0.85
+	+NOGRAVITY
+ States
+  {
+  Spawn:
+    CRSK D -1
+    Stop
+  }
+}
+
+ACTOR SkeletonPrisoner 2231
+{
+	Health 50
+	Radius 15
+	Height 30
+	Mass 99999
+	+SPAWNCEILING
+	+NOGRAVITY
+	+SOLID
+    +SHOOTABLE
+    +NOBLOOD
+    +NOICEDEATH
+	+NODAMAGETHRUST
+    +DONTBLAST
+	Dropitem "Money" 25 
+	States
+	{
+	Spawn:
+		HNGC C -1
+		stop
+	  Death:
+	    NULL A 0 A_Scream
+		TNT1 AAAA 0 A_CustomMissile ("VasePieceParticles", 20, 0, random (0, 360), 2, random (40, 80))
+		TNT1 AA 0 A_CustomMissile ("VasePieceParticles", 20, 0, random (0, 360), 2, random (40, 80))
+		TNT1 A 0 A_CustomMissile ("VasePieceParticles", 20, 0, random (0, 360), 2, random (40, 80))
+		TNT1 A 0 A_CustomMissile ("VasePieceParticles", 20, 0, random (0, 360), 2, random (40, 80))
+		TNT1 A 0 A_CustomMissile ("SFXSkeletonCorpseBit01", 20, 0, random (0, 360), 2, random (40, 80))
+		TNT1 AA 0 A_CustomMissile ("SFXSkeletonCorpseBit02", 20, 0, random (0, 360), 2, random (40, 80))
+		TNT1 AA 0 A_CustomMissile ("SFXSkeletonCorpseBit03", 20, 0, random (0, 360), 2, random (40, 80))
+		TNT1 A 0 A_CustomMissile ("SFXSkeletonCorpseBit04", 20, 0, random (0, 360), 2, random (40, 80))
+		TNT1 A 0 A_PlaySound("BrokenMetal")
+		TNT1 A 0 A_NoBlocking 
+		TNT1 A 0
+    Stop
+	}
+}
+
+ACTOR SkeletonPrisoner02 2232 //Gore and bones in a cage
+{
+	Health 50
+	Radius 15
+	Height 30
+	Mass 99999
+	+SPAWNCEILING
+	+NOGRAVITY
+	+SOLID
+    +SHOOTABLE
+    +NOBLOOD
+    +NOICEDEATH
+	+NODAMAGETHRUST
+    +DONTBLAST
+	Dropitem "Money" 25 
+	States
+	{
+	Spawn:
+		HNGC D -1
+		stop
+	  Death:
+		HNGC E 0 A_NoGravity
+		HNGC E 0 A_UnsetSolid
+		TNT1 AAAA 0 A_CustomMissile ("VasePieceParticles", -5, 0, random (0, 360), 2, random (40, 80))
+		TNT1 AA 0 A_CustomMissile ("VasePieceParticles", -5, 0, random (0, 360), 2, random (40, 80))
+		TNT1 A 0 A_CustomMissile ("VasePieceParticles", -5, 0, random (0, 360), 2, random (40, 80))
+		TNT1 A 0 A_CustomMissile ("VasePieceParticles", -5, 0, random (0, 360), 2, random (40, 80))
+		TNT1 AAAA 0 A_SpawnItemEx("Flying_Blood",0,0,10)
+		TNT1 AAAA 0 A_SpawnItemEx("Flying_Blood",0,0,10)
+		TNT1 A 0 A_PlaySound("BrokenMetal")
+		TNT1 A 0 A_NoBlocking 
+		HNGC E -1
+    Stop
+	}
+}
+
+actor _PileSkulls
+{
+	Scale 0.6
+	Radius 8
+	States
+	{
+	Spawn:
+		PILS A -1
+		Stop
+	}
+}
+
+actor SmallWhiteSkull
+{
+	Radius 1
+	States
+	{
+	Spawn:
+		SKKL A -1
+		Stop
+	}
+}
+
+Actor WoodenSign
+{
+Health 50
+Height 35
+Radius 15
+  +SOLID
+  +NOBLOOD
+  +SHOOTABLE
+Mass 10000
+
+states
+	{
+	Spawn:
+	    WOSN A 1
+		WOSN A -1
+		Stop
+	Death:
+		TNT1 AA 0 A_CustomMissile ("SFXWoodParticle2", 30, 0, random (0, 360), 2, random (30, 60))
+		TNT1 AA 0 A_CustomMissile ("SFXWoodParticle1", 30, 0, random (0, 360), 2, random (30, 60))
+		TNT1 AA 0 A_CustomMissile ("SFXWoodParticle3", 30, 0, random (0, 360), 2, random (30, 60))
+		TNT1 AA 0 A_CustomMissile ("SFXWoodParticle4", 30, 0, random (0, 360), 2, random (30, 60))
+		TNT1 A 0 A_PlaySound("BrokenWood")
+		TNT1 A 0
+		Stop
+	}
+}
+
+Actor DynamiteInBox
+{
+	Radius 1
+	Scale 0.75
+	States
+	{
+	Spawn:
+		WOSN B -1
+		Stop
+	}
+}
+
+
+Actor SmallSpiderHanging 2233
+{
+	Health 5
+	Scale 0.5
+	Radius 5
+	+SPAWNCEILING
+	+NOGRAVITY
+	+NODAMAGETHRUST
+    +DONTBLAST	
+	+SHOOTABLE
+	Mass 99999
+ States
+  {
+  Spawn:
+    SMSP ABCBADED 10
+    Loop
+  Death:
+	    NULL A 0 A_Scream
+		TNT1 A 0 A_SpawnItemEx("Flying_Blood",0,0,10)
+		TNT1 A 0 A_NoBlocking 
+		TNT1 A 0
+    Stop
+  }
+}
+
+Actor BreakableVaseTome
+{
+  Radius 10
+  Height 32
+  Health 20
+  Mass 200
+  +SOLID
+  +SHOOTABLE
+  +NODAMAGETHRUST
+  +DONTBLAST
+  +NOBLOOD
+  Dropitem "PuzzMysteriousTome" 256
+  States
+  {
+  Spawn:
+    EGIP F -1
+    Stop
+  Death:
+    NULL A 0 A_Scream
+	TNT1 AAAA 0 A_CustomMissile ("SFXBrownPieceParticle", 20, 0, random (0, 360), 2, random (40, 80))
+	TNT1 A 0 A_PlaySound("PotteryExplode")
+    EGIK G -1 A_NoBlocking 
+    Stop
+  }
+}
+
+Actor BreakableVaseSilverOre
+{
+  Radius 10
+  Height 32
+  Health 20
+  Mass 200
+  +SOLID
+  +SHOOTABLE
+  +NODAMAGETHRUST
+  +DONTBLAST
+  +NOBLOOD
+  Dropitem "PuzzSilverOre" 256
+  States
+  {
+  Spawn:
+    EGIP F -1
+    Stop
+  Death:
+    NULL A 0 A_Scream
+	TNT1 AAAA 0 A_CustomMissile ("SFXBrownPieceParticle", 20, 0, random (0, 360), 2, random (40, 80))
+	TNT1 A 0 A_PlaySound("PotteryExplode")
+    EGIK G -1 A_NoBlocking 
+    Stop
+  }
+}
+
+Actor BreakableVasePurpleMoss
+{
+  Radius 10
+  Height 32
+  Health 20
+  Mass 200
+  +SOLID
+  +SHOOTABLE
+  +NODAMAGETHRUST
+  +DONTBLAST
+  +NOBLOOD
+  Dropitem "PurpleMossClump" 256
+  States
+  {
+  Spawn:
+    EGIP F -1
+    Stop
+  Death:
+    NULL A 0 A_Scream
+	TNT1 AAAA 0 A_CustomMissile ("SFXBrownPieceParticle", 20, 0, random (0, 360), 2, random (40, 80))
+	TNT1 A 0 A_PlaySound("PotteryExplode")
+    EGIK G -1 A_NoBlocking 
+    Stop
+  }
+}
+
+
+ACTOR CrucifiedFighter
+{
+Scale 1.15
+Radius 20
+Height 110
++SOLID
+  States
+  {
+  Spawn:
+    CRUC A 140 A_SpawnItemEx("Flying_Blood",0,22,115)
+	CRUC A 140 A_SpawnItemEx("Flying_Blood",0,-22,115)
+    Loop
+  }
+}
+
+ACTOR CrucifiedCleric
+{
+Scale 1.15
+Radius 20
+Height 110
++SOLID
+  States
+  {
+  Spawn:
+    CRUC B 140 A_SpawnItemEx("Flying_Blood",0,22,115)
+	CRUC B 140 A_SpawnItemEx("Flying_Blood",0,-22,115)
+    Loop
+  }
+}
+
+ACTOR CrucifiedMage
+{
+Scale 1.15
+Radius 20
+Height 110
++SOLID
+  States
+  {
+  Spawn:
+    CRUC C 140 A_SpawnItemEx("Flying_Blood",0,22,115)
+	CRUC C 140 A_SpawnItemEx("Flying_Blood",0,-22,115)
+    Loop
+  }
+}
+
+Actor _AfritEgg_
+{
+	Radius 15
+	Height 25
+    +FLOORCLIP
+	+SOLID
+	States
+	{
+		Spawn:
+			AFFE A -1 BRIGHT
+			Stop
+	}
+}
+
+Actor _WyvernEgg_
+{
+	Scale 1.3
+	Radius 15
+	Height 25
+	Health 25
+	Mass 10000
+	+SOLID
+	+SHOOTABLE
+	+NOBLOOD
+	States
+	{
+  Spawn:
+    WYEG A -1
+		Stop
+  Death:
+    NULL A 0 A_Scream
+	TNT1 AAAA 0 A_CustomMissile ("SFXBrownPieceParticle", 20, 0, random (0, 360), 2, random (40, 80))
+	TNT1 A 0 A_PlaySound("implord/familiarspawn")
+	WYEG B 1 A_SpawnItemEX("DrakeSpawn",0,0,20,0,0,0,0,SXF_NOCHECKPOSITION)
+    WYEG B -1 A_NoBlocking 
+    Stop
+  }
+}
+
+Actor _EmptyEgg_
+{
+	Scale 1.3
+	Radius 15
+	Height 25
+	Health 25
+	Mass 10000
+	+SOLID
+	+SHOOTABLE
+	+NOBLOOD
+	States
+	{
+  Spawn:
+    WYEG A -1
+		Stop
+  Death:
+    NULL A 0 A_Scream
+	TNT1 AAAA 0 A_CustomMissile ("SFXBrownPieceParticle", 20, 0, random (0, 360), 2, random (40, 80))
+	TNT1 A 0 A_PlaySound("implord/familiarspawn")
+	WYEG B 1
+    WYEG B -1 A_NoBlocking 
+    Stop
+  }
+}
+
+
+ACTOR DemonChain 2234 //A metal demon head decoration.
+{
+	Mass 99999
+	Radius 15
+	Height 30
+	+SPAWNCEILING
+	+NOGRAVITY
+	+NODAMAGETHRUST
+    +DONTBLAST	
+  States
+  {
+  Spawn:
+     _DMC A -1
+	 Stop
+  }
+}
+
+ACTOR DemonChainTorch 2235 //A metal demon head decoration with a light source.
+{
+  Mass 99999
+	Radius 15
+	Height 30
+	+SPAWNCEILING
+	+NOGRAVITY
+	+NODAMAGETHRUST
+    +DONTBLAST	
+  States
+  {
+  Spawn:
+     _DMC BCDE 3 Bright
+	 Loop
+  }
+}
+
+ACTOR _BigFire
+{
+Renderstyle "add"
+Radius 5
+Height 5
+  States
+  {
+  Spawn:
+	DFRB A 0 A_PlaySound("BigFlames",1,0.6,1,6)
+    DFRB ABCDEFGHIJKLMNOPQRST 6 Bright
+    Loop
+  }
+}
+
+Actor PillarDragonStatue //Dragon statue from Doom 64
+{
+	Radius 15
+	Height 100
+	+SOLID
+	States
+	{
+		Spawn:
+			NPIL D -1
+			Stop
+	}
+}
+
+ACTOR HereticGateStatue
+{
+	Radius 20
+	Height 44
+	+SOLID
+	States
+	{
+	Spawn:
+		HEGA A 1
+		HEGA A 1 A_SpawnItemEx("_KeyGizmoOrb_", 0, 0, 56)
+		HEGA A 1 A_SpawnItemEx("_KeyGizmoFloatYellow_", 0, 0, 48)
+		HEGA A -1
+		Stop
+	}
+}
+
+ACTOR HereticGateStatue02
+{
+	Radius 20
+	Height 44
+	+SOLID
+	States
+	{
+	Spawn:
+		HEGA A 1
+		HEGA A 1 A_SpawnItemEx("_KeyGizmoOrb_", 0, 0, 56)
+		HEGA A 1 A_SpawnItemEx("_KeyGizmoFloatGreen_", 0, 0, 48)
+		HEGA A -1
+		Stop
+	}
+}
+
+ACTOR HereticGateStatue03
+{
+	Radius 20
+	Height 44
+	+SOLID
+	States
+	{
+	Spawn:
+		HEGA A 1
+		HEGA A 1 A_SpawnItemEx("_KeyGizmoOrb_", 0, 0, 56)
+		HEGA A 1 A_SpawnItemEx("_KeyGizmoFloatBlue_", 0, 0, 48)
+		HEGA A -1
+		Stop
+	}
+}
+
+ACTOR _KeyGizmoOrb_
+{
+	Radius 16
+	Height 16
+	+SOLID
+	+NOGRAVITY
+	RenderStyle Add
+	Alpha 0.6
+	Scale 1.2
+	States
+	{
+	Spawn:
+		ORBB A -1 Bright
+		Stop
+	}
+}
+
+ACTOR _KeyGizmoYellowKeyIcon_
+{
+	+NOCLIP
+	+NOINTERACTION
+	+NOGRAVITY
+	RenderStyle Add
+	Alpha 0.9
+	Scale 0.6
+	States
+	{
+	Spawn:
+		CKYY ABCDEFGHI 3 Bright
+		Loop
+	}
+}
+
+ACTOR _KeyGizmoFloatYellow_
+{
+	Radius 1
+	Height 1
+	+SOLID
+	+NOGRAVITY
+	States
+	{
+	Spawn:
+		TNT1 A 1
+		TNT1 A -1 A_SpawnItem("_KeyGizmoYellowKeyIcon_")
+		Stop
+	}
+}
+
+ACTOR _KeyGizmoGreenKeyIcon_
+{
+	+NOCLIP
+	+NOINTERACTION
+	+NOGRAVITY
+	RenderStyle Add
+	Alpha 0.9
+	Scale 0.6
+	States
+	{
+	Spawn:
+		AKYY ABCDEFGHIJ 3 Bright
+		Loop
+	}
+}
+
+ACTOR _KeyGizmoFloatGreen_
+{
+	Radius 1
+	Height 1
+	+SOLID
+	+NOGRAVITY
+	States
+	{
+	Spawn:
+		TNT1 A 1
+		TNT1 A -1 A_SpawnItem("_KeyGizmoGreenKeyIcon_")
+		Stop
+	}
+}
+
+ACTOR _KeyGizmoBlueKeyIcon_
+{
+	+NOCLIP
+	+NOINTERACTION
+	+NOGRAVITY
+	RenderStyle Add
+	Alpha 0.9
+	Scale 0.6
+	States
+	{
+	Spawn:
+		BKYY ABCDEFGHIJ 3 Bright
+		Loop
+	}
+}
+
+ACTOR _KeyGizmoFloatBlue_
+{
+	Radius 1
+	Height 1
+	+SOLID
+	+NOGRAVITY
+	States
+	{
+	Spawn:
+		TNT1 A 1
+		TNT1 A -1 A_SpawnItem("_KeyGizmoBlueKeyIcon_")
+		Stop
+	}
+}
+
+
+
+ACTOR StickInBlueWater
+{
+  Radius 1
+  Height 1
+  +NOBLOCKMAP
+  +FLOORCLIP
+  States
+  {
+  Spawn:
+    LOGW ABCD 5
+    Loop
+  }
+}
+
+ACTOR StickInGreenWater
+{
+  Radius 1
+  Height 1
+  +NOBLOCKMAP
+  +FLOORCLIP
+  States
+  {
+  Spawn:
+    LOGW EFGH 5
+    Loop
+  }
+}
+
+Actor DemonPedestal
+{
+	Radius 14
+	Height 54
+    Scale 0.85
+	+Solid
+	States
+	{
+		Spawn:
+		 PDSL A -1
+		 Stop
+	}
+}
+
+ACTOR ZSuitOfArmor01: ZSuitOfArmor
+{
+  Dropitem "GreenBonusPotion" 30
+  Dropitem "Money" 30
+  States
+  {
+  Spawn:
+    ZSUI A -1
+    Stop
+  Death:
+    ZSUI A 1 A_NoBlocking 
+    ZSUI A 1 A_SoAExplode
+    Stop
+  }
+}
+
+ACTOR ZSuitOfArmor02: ZSuitOfArmor
+{
+  Dropitem "GreenBonusPotion" 30 
+  Dropitem "Money" 30 
+  States
+  {
+  Spawn:
+    ZSUI L -1
+    Stop
+  Death:
+    ZSUI L 1 A_NoBlocking 
+    ZSUI L 1 A_SoAExplode
+    Stop
+  }
+}
+
+ACTOR ZSuitOfArmor03: ZSuitOfArmor
+{
+  Dropitem "GreenBonusPotion" 30 
+  Dropitem "Money" 30 
+  States
+  {
+  Spawn:
+    ZSUI M -1
+    Stop
+  Death:
+    ZSUI M 1 A_NoBlocking 
+    ZSUI M 1 A_SoAExplode
+    Stop
+  }
+}
+
+actor ZSuitOfArmorReplacer : RandomSpawner Replaces ZSuitOfArmor
+{
+    	DropItem "ZSuitOfArmor01" 256 120
+		DropItem "ZSuitOfArmor02" 256 68 
+		DropItem "ZSuitOfArmor03" 256 68			
+}
+
+Actor HangingWizard 2237
+{
+Radius 32
+Height 52
+Scale 0.7
++SOLID
++NOGRAVITY
++SPAWNCEILING
+States
+{
+Spawn:
+	FINA A 140 A_SpawnItemEx("Flying_Blood",0,0,0)
+    Loop
+}
+}
+
+ACTOR QuicksandTentacle
+{
+  States
+  {
+  Spawn:
+    TENI ABCDEFGHIJKL 5
+    Loop
+  }
+}
+
+ACTOR QuicksandTentacle02
+{
+  States
+  {
+  Spawn:
+    FENI ABCDEFGHIJKL 5
+    Loop
+  }
+}
+
+ACTOR PalmTree1
+{
+  Radius 16
+  Height 128
+  +SOLID
+  States
+  {
+  Spawn:
+    PAMN A -1
+    Stop
+  }
+}
+
+ACTOR PalmTree2
+{
+  Radius 16
+  Height 128
+  +SOLID
+  States
+  {
+  Spawn:
+    PAMN B -1
+    Stop
+  }
+}
+
+ACTOR PalmTree3
+{
+  Radius 16
+  Height 128
+  +SOLID
+  States
+  {
+  Spawn:
+    PAMN C -1
+    Stop
+  }
+}
+
+ACTOR PalmTree4
+{
+  Radius 16
+  Height 160
+  +SOLID
+  States
+  {
+  Spawn:
+    PAMP A -1
+    Stop
+  }
+}
+
+ACTOR Cactus1
+{
+  Radius 16
+  Height 112
+  +SOLID
+  States
+  {
+  Spawn:
+    CACN A -1
+    Stop
+  }
+}
+
+ACTOR Cactus2
+{
+  Radius 16
+  Height 112
+  +SOLID
+  States
+  {
+  Spawn:
+    CACN B -1
+    Stop
+  }
+}
+
+ACTOR Cactus3
+{
+  Radius 16
+  Height 88
+  +SOLID
+  States
+  {
+  Spawn:
+    CACN C -1
+    Stop
+  }
+}
+
+ACTOR Cactus4
+{
+  Radius 16
+  Height 88
+  +SOLID
+  States
+  {
+  Spawn:
+    CACN D -1
+    Stop
+  }
+}
+
+ACTOR PurpleDiamondPedestal
+{
+  Radius 10
+  Height 40
+  +SOLID
+  States
+  {
+  Spawn:
+    GMPD C -1
+    Stop
+  }
+}
+
+
+actor WastelandCactus : RandomSpawner
+{
+    	DropItem "Cactus1" 256 64
+		DropItem "Cactus2" 256 64 
+		DropItem "Cactus3" 256 64	
+		DropItem "Cactus4" 256 64			
+}
+
+ACTOR UnderwaterBubbles
+{
+  Radius 2
+  Height 2
+  RenderStyle Translucent
+  Alpha 0.75
+  +NOBLOCKMAP
+  +NOGRAVITY
+  +MOVEWITHSECTOR
+  States
+  {
+  Spawn:
+    BTIL ABCD 8
+    Loop
+  }
+}
+
+ACTOR SewerPipe01
+{
+  Radius 10
+  Height 90
+  +SOLID
+  States
+  {
+  Spawn:
+    LPL5 A -1
+    Stop
+  }
+}
+
+ACTOR SewerPipe02
+{
+  Radius 10
+  Height 90
+  +SOLID
+  States
+  {
+  Spawn:
+    LPL6 A -1
+    Stop
+  }
+}
+
+ACTOR SewerPipe03
+{
+  Radius 10
+  Height 90
+  +SOLID
+  States
+  {
+  Spawn:
+    LPL7 A -1
+    Stop
+  }
+}
+
+ACTOR SewerPipeReplacer : RandomSpawner
+{
+    	DropItem "SewerPipe01" 256 86
+		DropItem "SewerPipe02" 256 85
+		DropItem "SewerPipe03" 256 85		
+}

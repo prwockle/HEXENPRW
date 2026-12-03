@@ -1,0 +1,96 @@
+actor BloodSatyrVIEJO : Satyr {
+    Health 550
+    Radius 24
+    Height 64
+    PainChance 64
+	Scale 1.1
+	Tag "Blood Satyr"
+	PainChance "Convert", 255
+	Species "Demon"
+	DropItem "ArtiRedFlask" 64
+	DropItem "Money" 256
+	DropItem "Money" 128
+	DropItem "Money" 64
+	DropItem "Money" 32	
+    HitObituary "%o was mauled by a blood satyr."
+    States {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 ACS_NamedExecuteAlways("WOC Monster Init", 0, 82, 0)
+		Idle:
+			BSTY AB 10 A_Look
+		Loop
+		See:
+			BSTY AABBCCDD 3 A_Chase
+		Loop
+		Melee:
+			BSTY E 2 A_FaceTarget
+			TNT1 A 0 A_Recoil(-1.6)
+			BSTY E 3 A_FaceTarget
+			TNT1 A 0 A_Recoil(-2.0)
+			BSTY F 2 A_FaceTarget
+			TNT1 A 0 A_Recoil(-2.4)
+			BSTY F 3 A_FaceTarget
+			TNT1 A 0 A_Recoil(-2.8)
+			BSTY G 5 A_CustomMeleeAttack(ACS_NamedExecuteWithResult("WOC Monster Damage Scale",ACTIVATOR,FRandom(17,37)), "baron/melee", "", "Physical")
+			BSTY P 2 A_FaceTarget
+			TNT1 A 0 A_Recoil(-1.6)
+			BSTY P 3 A_FaceTarget
+			TNT1 A 0 A_Recoil(-2.0)
+			BSTY Q 2 A_FaceTarget
+			TNT1 A 0 A_Recoil(-2.4)
+			BSTY Q 3 A_FaceTarget
+			TNT1 A 0 A_Recoil(-2.8)
+			BSTY R 5 A_CustomMeleeAttack(ACS_NamedExecuteWithResult("WOC Monster Damage Scale",ACTIVATOR,FRandom(17,37)), "baron/melee", "", "physical")
+		Goto See
+		Missile:
+			BSTY EF 4 A_FaceTarget
+			BSTY G 5 A_CustomMissile("BloodSatyrMissile")
+			TNT1 A 0 A_CustomMissile("BloodSatyrMissile")
+			BSTY PQ 4 A_FaceTarget
+			BSTY R 5 A_CustomMissile("BloodSatyrMissile")
+			TNT1 A 0 A_CustomMissile("BloodSatyrMissile")
+		Goto See
+		Pain:
+			BSTY H 3
+			BSTY H 3 A_Pain
+		Goto See
+		Pain.Morale:
+			TNT1 A 0 A_Changeflag("Frightened", 1)
+			Goto Pain
+		Pain.Convert:
+			TNT1 A 0 A_JumpIfInTargetInventory("Visions",Random(0,4),"ConvertMe")
+		goto Pain
+		ConvertMe:
+			TNT1 A 0 ACS_ExecuteAlways(WOC_VISIONSSCRIPT, 0, 0, 0, 0)
+		goto See
+		Death:
+			BSTY I 5
+			BSTY J 5 A_Scream
+			BSTY K 6
+			BSTY L 7 A_Fall
+			BSTY M 4
+			BSTY N 4
+			BSTY O -1
+		Stop
+		XDeath:
+			SGIB K 5
+			SGIB L 0 A_SpawnItemEx("GIBBER")
+			SGIB L 5 A_Scream
+			SGIB M 5
+			SGIB N 4 A_Fall
+			SGIB O 4
+			SGIB P 4
+			SGIB Q 4
+			SGIB R 4
+			SGIB S 4
+			SGIB T -1
+			Stop
+		Raise:
+			TNT1 A 0 ACS_NamedExecuteAlways("WOC Monster Init", 0, 82, 0)
+			BSTY ONMLKJI 8
+		Goto See
+    }
+}
+
+

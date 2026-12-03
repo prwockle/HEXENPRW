@@ -1,0 +1,89 @@
+Actor RoachVIEJO {
+	Health 125
+	Radius 20
+	Height 56
+	Speed 12
+	PainChance 64
+	PainChance "Convert", 255
+	Mass 100
+	BloodColor "24 80 24"
+	MONSTER
+	/*+NODAMAGETHRUST*/
+	Species "DoomImp"
+	SeeSound "Roach/Sight"
+	PainSound "Roach/Pain"
+	DeathSound "Roach/Death"
+	ActiveSound "Roach/Active"
+	DropItem "ReagentGreen" 64
+	DropItem "Money" 128
+    DropItem "Money" 64
+    DropItem "Money" 32
+	Obituary "%o was poisoned by a Roach."
+	Tag "Roach"
+	States {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 ACS_NamedExecuteAlways("WOC Monster Init", 0, 56, 0)
+		Idle:
+			ROAC AA 3 A_Look
+			TNT1 A 0 ACS_ExecuteAlways(WOC_HEALSCRIPT,0,ACS_ExecuteWithResult(WOC_DECORATE,STATS,MAXHEALTH,ACTIVATOR)*0.025,0,0)
+		Loop
+		See:
+			ROAC BB 2 A_Chase
+			TNT1 A 0 ACS_ExecuteAlways(WOC_HEALSCRIPT,0,ACS_ExecuteWithResult(WOC_DECORATE,STATS,MAXHEALTH,ACTIVATOR)*0.025,0,0)
+			ROAC CC 2 A_Chase
+			TNT1 A 0 ACS_ExecuteAlways(WOC_HEALSCRIPT,0,ACS_ExecuteWithResult(WOC_DECORATE,STATS,MAXHEALTH,ACTIVATOR)*0.025,0,0)
+			ROAC DD 2 A_Chase
+			TNT1 A 0 ACS_ExecuteAlways(WOC_HEALSCRIPT,0,ACS_ExecuteWithResult(WOC_DECORATE,STATS,MAXHEALTH,ACTIVATOR)*0.025,0,0)
+			ROAC EE 2 A_Chase
+			TNT1 A 0 ACS_ExecuteAlways(WOC_HEALSCRIPT,0,ACS_ExecuteWithResult(WOC_DECORATE,STATS,MAXHEALTH,ACTIVATOR)*0.025,0,0)
+		Loop
+		Melee:
+		Missile:
+			ROAC AA 3 A_FaceTarget
+			TNT1 A 0 ACS_ExecuteAlways(WOC_HEALSCRIPT,0,ACS_ExecuteWithResult(WOC_DECORATE,STATS,MAXHEALTH,ACTIVATOR)*0.025,0,0)
+			ROAC AA 3 A_FaceTarget
+			TNT1 A 0 ACS_ExecuteAlways(WOC_HEALSCRIPT,0,ACS_ExecuteWithResult(WOC_DECORATE,STATS,MAXHEALTH,ACTIVATOR)*0.025,0,0)
+			ROAC FF 3 A_FaceTarget
+			TNT1 A 0 ACS_ExecuteAlways(WOC_HEALSCRIPT,0,ACS_ExecuteWithResult(WOC_DECORATE,STATS,MAXHEALTH,ACTIVATOR)*0.025,0,0)
+			ROAC G 0 A_CustomMissile("RoachBall", 32, -4, 1)
+			ROAC G 6 A_CustomMissile("RoachBall", 32, 4, -1)
+			TNT1 A 0 ACS_ExecuteAlways(WOC_HEALSCRIPT,0,ACS_ExecuteWithResult(WOC_DECORATE,STATS,MAXHEALTH,ACTIVATOR)*0.025,0,0)
+		Goto See
+		Pain:
+			ROAC H 3
+			ROAC H 3 A_Pain
+			TNT1 A 0 ACS_ExecuteAlways(WOC_HEALSCRIPT,0,ACS_ExecuteWithResult(WOC_DECORATE,STATS,MAXHEALTH,ACTIVATOR)*0.025,0,0)
+		Goto See
+		Pain.Morale:
+			TNT1 A 0 A_Changeflag("Frightened", 1)
+			Goto Pain
+		Pain.Convert:
+			TNT1 A 0 A_JumpIfInTargetInventory("Visions",Random(0,4),"ConvertMe")
+			goto Pain
+		ConvertMe:
+			TNT1 A 0 ACS_ExecuteAlways(WOC_VISIONSSCRIPT, 0, 0, 0, 0)
+			goto See
+		Death:
+			ROAC I 8 A_ScreamAndUnblock
+			ROAC JKL 6
+			ROAC M -1
+		Loop
+		XDeath:
+			ROAC I 0 A_SpawnItemEx("GIBBER", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR)
+			ROAC I 4 A_XScream
+			ROAC NOP 6
+			ROAC Q 6 A_NoBlocking
+			ROAC RS 6
+			ROAC T -1
+		Stop
+		Raise:
+			TNT1 A 0 ACS_NamedExecuteAlways("WOC Monster Init", 0, 56, 0)
+			ROAC MLKJI 5
+		Goto See
+	}
+}
+
+
+
+

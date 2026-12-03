@@ -1,0 +1,22 @@
+# What the player supplies or the build makes: never in the repository
+/upstream/*
+!/upstream/README.txt
+/uzdoom/
+/dist/
+/build/
+/release/
+/logs/
+/local4/
+/reference/
+/music/*
+!/music/README.txt
+/play-last.txt
+
+# other people's game data, wherever it ends up
+*.wad
+*.pk3
+*.pk7
+*.zip
+*.exe
+*.ico
+*.lnk

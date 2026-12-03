@@ -1,0 +1,1958 @@
+ACTOR BigHead3
+{
+  Radius 24
+  Height 88
+  +SOLID
+  States
+  {
+  Spawn:
+    EHED C -1 Bright
+    Stop
+  }
+}
+
+ACTOR BigHeadToken01
+{
+  Radius 24
+  Height 80
+  +SOLID
+  States
+  {
+  Spawn:
+    EHED E -1 Bright
+    Stop
+  }
+}
+
+ACTOR BigHeadToken02
+{
+  Radius 24
+  Height 80
+  +SOLID
+  States
+  {
+  Spawn:
+    EHED E -1 Bright
+    Stop
+  }
+}
+
+ACTOR Villager01 //Peasant with brown clothes
+{
+  Scale 1.15
+  Radius 15
+  Height 55
+  +SOLID
+  Health 31
+  PainChance 256
+  MeleeRange 64
+  Mass 99999
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound "FighterPunchMiss"
+  PainSound "streetmer/pain"
+  DeathSound "streetmer/death"
+  HitObituary "%o should have never picked a fight with a civilian."
+  States
+  {
+  Spawn:
+    PEAS A 5 
+    Loop
+  Pain:
+    PEAS O 3
+    PEAS O 3 A_Pain
+    Goto Spawn
+  }
+}
+
+ACTOR Villager02 //Sitting Monk
+{
+  Radius 15
+  Height 45
+  +SOLID
+  States
+  {
+  Spawn:
+	NEAL B 5 
+	Loop
+  }
+}
+
+ACTOR Villager03 //Grey Guard + Shield
+{
+  Radius 15
+  Height 55
+  +SOLID
+  Health 31
+  PainChance 256
+  MeleeRange 84
+  Mass 99999
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound "FighterPunchMiss"
+  PainSound "streetmer/pain"
+  DeathSound "streetmer/death"
+  HitObituary "%o should have never picked a fight with a guard."
+  States
+  {
+  Spawn:
+    GUAG C 5 
+    Loop
+  Pain:
+    GUAG H 3
+    GUAG H 3 A_Pain
+    Goto Spawn
+  }
+}
+
+
+ACTOR Villager04 //Mage with brown clothes
+{
+  Radius 16
+  Height 64
+  +SOLID
+  Health 31
+  PainChance 256
+  Mass 99999
+  Speed 8
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound "FighterPunchMiss"
+  PainSound "streetmer/pain"
+  DeathSound "streetmer/death"
+  Obituary "%o should have never picked a fight with a mage."
+  Translation "146:163=97:121"
+  States
+  {
+  Spawn:
+    MAGE A 10
+    Loop
+  Pain:
+    MAGE G 4
+    MAGE G 4 A_Pain
+    Goto Spawn
+  }
+}  
+
+ACTOR Villager05 //Peasant with green clothes + scythe
+{
+  Radius 15
+  Height 55
+  Scale 1.15
+  +SOLID
+  Health 31
+  PainChance 256
+  MeleeRange 74
+  Mass 99999
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound "FighterPunchMiss"
+  PainSound "streetmer/pain"
+  DeathSound "streetmer/death"
+  HitObituary "%o should have never picked a fight with a civilian."
+  States
+  {
+  Spawn:
+    SCYT A 5 
+    Loop
+  Pain:
+    SCYT E 4
+    SCYT E 4 A_Pain
+    Goto Spawn
+  }
+}
+
+ACTOR Villager06 //Red Soldier
+{
+  Radius 15
+  Height 55
+  +SOLID
+  Health 31
+  PainChance 256
+  MeleeRange 84
+  Mass 99999
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound "FighterPunchMiss"
+  PainSound "streetmer/pain"
+  DeathSound "streetmer/death"
+  HitObituary "%o should have never picked a fight with a soldier."
+  States
+  {
+  Spawn:
+    CLOL A 5 
+    Loop
+  Pain:
+    CLOL H 4
+    CLOL H 4 A_Pain
+    Goto Spawn
+  }
+}
+
+ACTOR Villager07 //Peasant with red clothes
+{
+  Scale 1.15
+  Radius 15
+  Height 55
+  +SOLID
+  Health 31
+  PainChance 256
+  MeleeRange 64
+  Mass 99999
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound "FighterPunchMiss"
+  PainSound "streetmer/pain"
+  DeathSound "streetmer/death"
+  HitObituary "%o should have never picked a fight with a civilian."
+  States
+  {
+  Spawn:
+    REAS A 5 
+    Loop
+  Pain:
+    REAS O 3
+    REAS O 3 A_Pain
+    Goto Spawn
+  }
+}
+
+ACTOR Villager08 //Peasant with blue clothes
+{
+  Scale 1.15
+  Radius 15
+  Height 55
+  +SOLID
+  Health 31
+  PainChance 256
+  MeleeRange 64
+  Mass 99999
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound "FighterPunchMiss"
+  PainSound "streetmer/pain"
+  DeathSound "streetmer/death"
+  HitObituary "%o should have never picked a fight with a civilian."
+  States
+  {
+  Spawn:
+    LEAS A 5 
+    Loop
+  Pain:
+    LEAS O 3
+    LEAS O 3 A_Pain
+    Goto Spawn
+  }
+}
+
+ACTOR Villager09 //Peasant with green clothes
+{
+  Scale 1.15
+  Radius 15
+  Height 55
+  +SOLID
+  Health 31
+  PainChance 256
+  MeleeRange 64
+  Mass 99999
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound "FighterPunchMiss"
+  PainSound "streetmer/pain"
+  DeathSound "streetmer/death"
+  HitObituary "%o should have never picked a fight with a civilian."
+  States
+  {
+  Spawn:
+    GEAS A 5 
+    Loop
+  Pain:
+    GEAS O 3
+    GEAS O 3 A_Pain
+    Goto Spawn
+  }
+}
+
+ACTOR Villager10 //Mage with blue clothes
+{
+  Radius 16
+  Height 64
+  +SOLID
+  Health 31
+  PainChance 256
+  Mass 99999
+  Speed 8
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY 
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound "FighterPunchMiss"
+  PainSound "streetmer/pain"
+  DeathSound "streetmer/death"
+  Obituary "%o should have never picked a fight with a mage."
+  States
+  {
+  Spawn:
+    MAGE A 10
+    Loop
+  Pain:
+    MAGE G 4
+    MAGE G 4 A_Pain
+    Goto Spawn
+  }
+}  
+
+
+ACTOR Villager11 //Green Soldier
+{
+  Radius 15
+  Height 55
+  +SOLID
+  Health 31
+  PainChance 256
+  MeleeRange 84
+  Mass 99999
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY 
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound "FighterPunchMiss"
+  PainSound "streetmer/pain"
+  DeathSound "streetmer/death"
+  HitObituary "%o should have never picked a fight with a soldier."
+  States
+  {
+  Spawn:
+    CLOG A 5 
+    Loop
+  Pain:
+    CLOG H 4
+    CLOG H 4 A_Pain
+    Goto Spawn
+  }
+}
+
+ACTOR Villager12: Villager03 //Grey Guard + Shield
+{
+  Radius 15
+  Height 55
+  +SOLID
+  Health 31
+  PainChance 256
+  MeleeRange 84
+  Mass 99999
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound "FighterPunchMiss"
+  PainSound "streetmer/pain"
+  DeathSound "streetmer/death"
+  HitObituary "%o should have never picked a fight with a guard."
+  States
+  {
+  Spawn:
+    GUAG C 5 
+    Loop
+  Pain:
+    GUAG H 3
+    GUAG H 3 A_Pain
+    Goto Spawn
+  }
+}
+
+ACTOR Villager13 //Peasant with yellow clothes
+{
+  Scale 1.15
+  Radius 15
+  Height 55
+  +SOLID
+  Health 31
+  PainChance 256
+  MeleeRange 64
+  Mass 99999
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound "FighterPunchMiss"
+  PainSound "streetmer/pain"
+  DeathSound "streetmer/death"
+  HitObituary "%o should have never picked a fight with a civilian."
+  States
+  {
+  Spawn:
+    YEAS A 5 
+    Loop
+  Pain:
+    YEAS O 3
+    YEAS O 3 A_Pain
+    Goto Spawn
+  }
+}
+
+ACTOR Villager14: Villager11 //Green Soldier
+{
+  +SOLID
+  States
+  {
+  Spawn:
+    CLOG A 5 
+    Loop
+  }
+}
+
+ACTOR Villager15 //Archer
+{
+  Radius 15
+  Height 55
+  +SOLID
+  Health 31
+  PainChance 256
+  Mass 99999
+  Speed 8
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound "FighterPunchMiss"
+  PainSound "streetmer/pain"
+  DeathSound "streetmer/death"
+  Obituary "%o should have never picked a fight with an archer."
+  States
+  {
+  Spawn:
+    ARCH A 5 
+    Loop
+  Pain:
+    ARCH G 3
+    ARCH G 3 A_Pain
+    Goto Spawn
+  }
+}
+
+ACTOR Villager16 //Blue Guard + Shield
+{
+  Radius 15
+  Height 55
+  +SOLID
+  Health 31
+  PainChance 256
+  MeleeRange 84
+  Mass 99999
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound "FighterPunchMiss"
+  PainSound "streetmer/pain"
+  DeathSound "streetmer/death"
+  HitObituary "%o should have never picked a fight with a guard."
+  States
+  {
+  Spawn:
+    GUAB C 5  
+    Loop
+  Pain:
+    GUAB H 3
+    GUAB H 3 A_Pain
+    Goto Spawn
+  }
+}
+
+ACTOR Villager17: Villager15 //Archer
+{
+  Radius 15
+  Height 55
+  +SOLID
+  States
+  {
+  Spawn:
+    ARCH A 5 
+    Loop
+  }
+}
+
+ACTOR Villager18: Villager03 //Grey Guard + Shield
+{
+  Radius 15
+  Height 55
+  +SOLID
+  Health 31
+  PainChance 256
+  MeleeRange 84
+  Mass 99999
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound "FighterPunchMiss"
+  PainSound "streetmer/pain"
+  DeathSound "streetmer/death"
+  HitObituary "%o should have never picked a fight with a guard."
+  States
+  {
+  Spawn:
+    GUAG C 5 
+    Loop
+  Pain:
+    GUAG H 3
+    GUAG H 3 A_Pain
+    Goto Spawn
+  }
+}
+
+ACTOR Villager19 //Monk
+{
+  Radius 15
+  Height 55
+  +SOLID
+  States
+  {
+  Spawn:
+	NEAL C 5  
+	Loop
+  }
+}
+
+ACTOR Villager20 //Orange Cleric
+{
+  Radius 15
+  Height 55
+  +SOLID
+  Health 31
+  PainChance 256
+  MeleeRange 84
+  Mass 99999
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY 
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound "FighterPunchMiss"
+  PainSound "streetmer/pain"
+  DeathSound "streetmer/death"
+  HitObituary "%o should have never picked a fight with a cleric."
+  Translation "146:163=122:145"
+  States
+  {
+  Spawn:
+	CLER A 5 
+    Loop
+  Pain:
+    CLER H 4
+    CLER H 4 A_Pain
+    Goto Spawn
+  }
+}
+
+ACTOR Villager21: Villager16 //Blue Soldier + Shield
+{
+  Radius 15
+  Height 55
+  +SOLID
+  States
+  {
+  Spawn:
+    GUAB C 5  
+    Loop
+  Pain:
+    GUAB H 3
+    GUAB H 3 A_Pain
+    Goto Spawn
+  }
+}
+
+ACTOR Villager22: Villager04 //Mage with green clothes
+{
+  Scale 1
+  Radius 16
+  Height 64
+  +SOLID
+  Translation "146:163=186:202"
+  States
+  {
+  Spawn:
+    MAGE B 5 
+    Loop
+  }
+}
+
+ACTOR Villager23: Villager03 //Grey Guard + Shield
+{
+  Radius 15
+  Height 55
+  +SOLID
+  Health 31
+  PainChance 256
+  MeleeRange 84
+  Mass 99999
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound "FighterPunchMiss"
+  PainSound "streetmer/pain"
+  DeathSound "streetmer/death"
+  HitObituary "%o should have never picked a fight with a guard."
+  States
+  {
+  Spawn:
+    GUAG C 5 
+    Loop
+  Pain:
+    GUAG H 3
+    GUAG H 3 A_Pain
+    Goto Spawn
+  }
+}
+
+ACTOR Villager24 //Blue Necromancer
+{
+  Radius 15
+  Height 55
+  +SOLID
+  Health 31
+  PainChance 256
+  MeleeRange 84
+  Mass 99999
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY 
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound "FighterPunchMiss"
+  PainSound "streetmer/pain"
+  DeathSound "streetmer/death"
+  HitObituary "%o should have never picked a fight with a cleric."
+  States
+  {
+  Spawn:
+    NECR A 5 
+    Loop
+  Pain:
+    NECR G 4
+    NECR G 4 A_Pain
+    Goto Spawn
+  }
+}
+
+ACTOR Villager25: Villager04 //Mage with brown clothes
+{
+  Translation "146:163=97:121"
+  States
+  {
+  Spawn:
+    MAGE B 5 
+    Loop
+  }
+}
+
+ACTOR Villager26 //Grey Assassin from Shadow Warrior 
+{
+  Scale 0.95
+  Radius 15
+  Height 55
+  +SOLID
+  States
+  {
+  Spawn:
+    ASSZ A 5 
+    Loop
+  }
+}
+
+ACTOR Villager27 //Green Necromancer
+{
+  Radius 15
+  Height 55
+  +SOLID
+  Health 31
+  PainChance 256
+  MeleeRange 84
+  Mass 99999
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY 
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound "FighterPunchMiss"
+  PainSound "streetmer/pain"
+  DeathSound "streetmer/death"
+  HitObituary "%o should have never picked a fight with a cleric."
+  Translation "146:163=186:202"
+  States
+  {
+  Spawn:
+    NECR A 5 
+    Loop
+  Pain:
+    NECR G 4
+    NECR G 4 A_Pain
+    Goto Spawn
+  }
+}
+
+ACTOR Villager28 : Villager27 //Green Necromancer
+{
+
+}
+
+ACTOR Villager29: Villager03 //Grey Guard + Shield
+{
+  Radius 15
+  Height 55
+  +SOLID
+  Health 31
+  PainChance 256
+  MeleeRange 84
+  Mass 99999
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound "FighterPunchMiss"
+  PainSound "streetmer/pain"
+  DeathSound "streetmer/death"
+  HitObituary "%o should have never picked a fight with a guard."
+  States
+  {
+  Spawn:
+    GUAG C 5 
+    Loop
+  Pain:
+    GUAG H 3
+    GUAG H 3 A_Pain
+    Goto Spawn
+  }
+}
+
+ACTOR Villager30 //Black Monk
+{
+  Radius 15
+  Height 55
+  +SOLID
+  States
+  {
+  Spawn:
+	NEAL D 5  
+	Loop
+  }
+}
+
+ACTOR NiceCentaur
+{
+  Height 56
+  Scale 0.9
+  Radius 15
+  +SOLID
+  Health 31
+  PainChance 256
+  MeleeRange 64
+  Mass 99999
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound ""
+  PainSound "CentaurPain"
+  DeathSound ""
+  HitObituary "%o should have never picked a fight with a centaur."
+  States
+  {
+  Spawn:
+    CENT AB 10
+    Loop
+  Pain:
+    CENT G 3
+    CENT G 3 A_Pain
+    Goto Spawn
+  }
+}
+
+ACTOR NiceCentaur2 : NiceCentaur
+{
+
+}
+
+ACTOR NiceCentaur3 : NiceCentaur
+{
+
+}
+
+ACTOR NiceGorgon
+{
+	Radius 20
+	Height 56
+  +SOLID
+  +NOGRAVITY
+  States
+  {
+  Spawn:
+    GORG AB 10 
+    Loop
+  }
+}
+
+ACTOR NiceKnightArcher
+{
+    Health 200
+    Radius 20
+    Height 56
+  +SOLID
+  PainChance 256
+  MeleeRange 64
+  Mass 99999
+  Monster
+  Speed 0
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound ""
+  PainSound "archer/pain"
+  DeathSound ""
+  HitObituary "%o should have never picked a fight with a knight archer."
+  States
+  {
+  Spawn:
+    KNTA AB 10
+    Loop
+  Idle:
+    KNTA AB 10
+    Loop  
+    See:
+        KNTA A 2 A_Chase
+		Loop
+	Missile:
+		KNTA E 0
+        KNTA E 3 A_PlaySound("archer/draw")
+        KNTA E 7 A_FaceTarget
+        KNTA F 5 bright A_CustomMissile("ArcherArrow",42,5)
+		KNTA E 5
+		KNTA ABABABABABAB 10		
+        Goto See
+  Pain:
+    KNTA H 3
+    KNTA H 3 A_Pain
+    Goto See
+  }
+}
+
+ACTOR NiceKnightArcher2 : NiceKnightArcher
+{
+
+}
+
+ACTOR NiceSlaughtaur
+{
+  Height 64
+  Radius 15
+  +SOLID
+  Health 31
+  PainChance 256
+  MeleeRange 74
+  Mass 99999
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound ""
+  PainSound "CentaurPain"
+  DeathSound ""
+  HitObituary "%o should have never picked a fight with a slaughtaur."
+  States
+  {
+  Spawn:
+    SLGH AB 10
+    Loop
+  Pain:
+    SLGH G 3
+    SLGH G 3 A_Pain
+    Goto Spawn
+  }
+}
+
+ACTOR SkullyBonefield
+{
+  Scale 1
+  Radius 15
+  Height 40
+  +SOLID
+  +NOGRAVITY
+  States
+  {
+  Spawn:
+		SKBF ABCDCB 8 Bright
+		Loop
+  }
+}
+
+ACTOR SkullyBonefield02
+{
+  Scale 1
+  Radius 15
+  Height 40
+  +SOLID
+  +NOGRAVITY
+  States
+  {
+  Spawn:
+		SKBF ABCDCB 8 Bright
+		Loop
+  }
+}
+
+ACTOR SkullyBonefield03
+{
+  Scale 1
+  Radius 15
+  Height 40
+  +SOLID
+  +NOGRAVITY
+  States
+  {
+  Spawn:
+		SKBF ABCDCB 8 Bright
+		Loop
+  }
+}
+
+ACTOR WanderVillager //Peasant with brown clothes + walking
+{
+  Scale 1.15
+  Radius 15
+  Height 55
+  +SOLID
+  Health 31
+  PainChance 256
+  Speed 8
+  MeleeRange 64
+  Mass 99999
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY 
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound "FighterPunchMiss"
+  PainSound "streetmer/pain"
+  DeathSound "streetmer/death"
+  HitObituary "%o should have never picked a fight with a civilian."
+  States
+  {
+  Spawn:
+    PEAS A 10 A_Look2
+    Loop
+  See:
+    PEAS AABBCCDD 5 A_Wander
+    Goto Spawn
+  Pain:
+    PEAS O 3
+    PEAS O 3 A_Pain
+    Goto See
+  }
+}  
+
+ACTOR WanderVillager02 //Peasant with blue clothes + walking
+{
+  Scale 1.15
+  Radius 15
+  Height 55
+  +SOLID
+  Health 31
+  PainChance 256
+  Speed 8
+  MeleeRange 64
+  Mass 99999
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY   
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound "FighterPunchMiss"
+  PainSound "streetmer/pain"
+  DeathSound "streetmer/death"
+  HitObituary "%o should have never picked a fight with a civilian."
+  States
+  {
+  Spawn:
+    LEAS A 10 A_Look2
+    Loop
+  See:
+    LEAS AABBCCDD 5 A_Wander
+    Goto Spawn
+  Pain:
+    LEAS O 3
+    LEAS O 3 A_Pain
+    Goto See
+  }
+}  
+
+ACTOR WanderVillager03 //Peasant with yellow clothes + walking
+{
+  Scale 1.15
+  Radius 15
+  Height 55
+  +SOLID
+  Health 31
+  PainChance 256
+  Speed 8
+  MeleeRange 64
+  Mass 99999
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY   
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound "FighterPunchMiss"
+  PainSound "streetmer/pain"
+  DeathSound "streetmer/death"
+  HitObituary "%o should have never picked a fight with a civilian."
+  States
+  {
+  Spawn:
+    YEAS A 10 A_Look2
+    Loop
+  See:
+    YEAS AABBCCDD 5 A_Wander
+    Goto Spawn
+  Pain:
+    YEAS O 3
+    YEAS O 3 A_Pain
+    Goto See
+  }
+}  
+
+ACTOR WanderMage //Blue Mage + walking
+{
+  Radius 16
+  Height 64
+  +SOLID
+  Health 31
+  PainChance 256
+  Speed 8
+  Mass 99999
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound "FighterPunchMiss"
+  PainSound "streetmer/pain"
+  DeathSound "streetmer/death"
+  Obituary "%o should have never picked a fight with a mage."
+  States
+  {
+  Spawn:
+    MAGE A 10 A_Look2
+    Loop
+  See:
+    MAGE AABBCCDD 5 A_Wander
+    Goto Spawn
+  Pain:
+    MAGE G 4
+    MAGE G 4 A_Pain
+    Goto See
+  }
+}  
+
+ACTOR WanderMage02 : Wandermage //Red Mage + walking
+{
+	Translation "146:163=164:185"
+}  
+
+ACTOR WanderNecromancer //Red Necromancer + walking
+{
+  Radius 16
+  Height 64
+  +SOLID
+  Health 31
+  PainChance 256
+  Speed 8
+  Mass 99999
+  Monster
+  Translation "146:163=164:185"
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound "FighterPunchMiss"
+  PainSound "streetmer/pain"
+  DeathSound "streetmer/death"
+  Obituary "%o should have never picked a fight with a necromancer."
+  States
+  {
+  Spawn:
+    NECR A 10 A_Look2
+    Loop
+  See:
+    NECR AABBCCDD 5 A_Wander
+    Goto Spawn
+  Pain:
+    NECR G 4
+    NECR G 4 A_Pain
+    Goto See
+  }
+}  
+
+ACTOR WanderNecromancer02 : WanderNecromancer //Red Necromancer + walking
+{
+
+}  
+
+ACTOR FemaleMage
+{
+  Radius 15
+  Height 55
+  +SOLID
+  States
+  {
+  Spawn:
+    FEMG AB 20
+    Loop
+  }
+}
+
+ACTOR NPC_Chief
+{
+  Radius 15
+  Height 55
+  +SOLID
+  States
+  {
+  Spawn:
+    NPCB AB 20
+    Loop
+  }
+}
+
+ACTOR NPC_Townsman01
+{
+  Radius 15
+  Height 55
+  +SOLID
+  States
+  {
+  Spawn:
+    NPCI AB 20
+    Loop
+  }
+}
+
+ACTOR NPC_BeggarGirl
+{
+  Radius 15
+  Height 55
+  +SOLID
+  States
+  {
+  Spawn:
+    NPCA AB 20
+    Loop
+  }
+}
+
+
+
+ACTOR FemaleWitch
+{
+  Radius 15
+  Height 55
+  +SOLID
+  States
+  {
+  Spawn:
+    FEMG CD 20
+    Loop
+  }
+}
+
+ACTOR FemaleWitch2
+{
+  Radius 15
+  Height 55
+  +SOLID
+  States
+  {
+  Spawn:
+    FEMG CD 20
+    Loop
+  }
+}
+
+ACTOR FemaleWitch3
+{
+  Radius 15
+  Height 55
+  +SOLID
+  States
+  {
+  Spawn:
+    FEMG CD 20
+    Loop
+  }
+}
+
+ACTOR NiceDog : SwitchableDecoration
+{
+  Radius 15
+  Height 30
+  Activation THINGSPEC_Switch
+  +SOLID
+  +USESPECIAL 
+  States
+  {
+  Spawn:
+    DOGW F 5 
+    Loop
+  Active:
+	DOGW F 0 A_PlaySound("DogBarking")
+	Goto Spawn
+  Inactive:
+	DOGW F 0 A_PlaySound("DogBarking")
+	Goto Spawn	
+  }
+}
+
+ACTOR NiceDog2 : SwitchableDecoration
+{
+  Radius 15
+  Height 30
+  Activation THINGSPEC_Switch
+  +SOLID
+  +USESPECIAL 
+  States
+  {
+  Spawn:
+	DOGS AB 4 
+	Loop
+  Active:
+	TNT1 A 0 A_PlaySound("DogBarking")
+	Goto Spawn
+  Inactive:
+	TNT1 A 0 A_PlaySound("DogBarking")
+	Goto Spawn	
+  }
+}
+
+ACTOR DeadVillager
+{
+  States
+  {
+  Spawn:
+    PEAS N -1
+    Stop
+  }
+}
+
+Actor Barman
+{
+  Scale 1.05
+  Radius 15
+  Height 55
+  +SOLID
+  Health 31
+  PainChance 256
+  MeleeRange 74
+  Mass 99999
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY  
+  PainSound "streetmer/pain"
+  DeathSound "streetmer/death"
+  States
+  {
+  Spawn:
+	TNT1 A 0 A_Jump(80, "Idle") 
+    MRBD B 30
+    Loop
+  Idle:
+    MRBD BBBBBCDEEEEEDC 10 
+	Goto Spawn	
+  Pain:
+    MRPN B 4
+    MRPN C 4 A_Pain
+    Goto Spawn
+  }
+}
+
+ACTOR FighterVillager
+{
+  Radius 16
+  Height 64
+  +SOLID
+  Health 31
+  PainChance 256
+  MeleeRange 74
+  Mass 99999
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY  
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound "FighterPunchMiss"
+  PainSound "streetmer/pain"
+  DeathSound "streetmer/death"
+  HitObituary "%o should have never picked a fight with a fighter."
+  States
+  {
+  Spawn:
+    PLAY B 5 
+    Loop
+  Pain:
+    PLAY G 4
+    PLAY G 4 A_Pain
+    Goto Spawn
+  }
+}
+
+ACTOR FighterVillager02 : FighterVillager
+{
+  Radius 16
+  Height 64
+  +SOLID
+  Health 31
+  PainChance 256
+  MeleeRange 74
+  Mass 99999
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY  
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound "FighterPunchMiss"
+  PainSound "streetmer/pain"
+  DeathSound "streetmer/death"
+  HitObituary "%o should have never picked a fight with a fighter."
+  States
+  {
+  Spawn:
+    PLAY B 5 
+    Loop
+  Pain:
+    PLAY G 4
+    PLAY G 4 A_Pain
+    Goto Spawn
+  }
+}
+
+ACTOR Blacksmith
+{
+  Radius 16
+  Height 64
+  +SOLID
+  States
+  {
+  Spawn:
+	SMIT F 125 A_Stop
+	SMIT G 0 A_PlaySound("AmbienceForge",CHAN_6,0.6,1,2.5)
+	SMIT G 25 A_Stop
+	SMIT G 10 A_StopSound(CHAN_6)
+	 Loop
+  }
+}
+
+ACTOR BlackSmith02
+{
+  Radius 16
+  Height 64
+  +SOLID
+  Health 31
+  PainChance 256
+  MeleeRange 74
+  Mass 99999
+  Monster
+  +NEVERTARGET
+  -COUNTKILL
+  +NOSPLASHALERT
+  +FLOORCLIP
+  +JUSTHIT
+  +INVULNERABLE 
+  +NODAMAGE
+  +DONTBLAST
+  +FRIENDLY
+  MinMissileChance 150
+  MaxStepHeight 16
+  MaxDropoffHeight 32
+  SeeSound ""
+  AttackSound "FighterPunchMiss"
+  PainSound "streetmer/pain"
+  DeathSound "streetmer/death"
+  HitObituary "%o should have never picked a fight with a blacksmith."
+  Translation "246:254=11:25"
+  States
+  {
+  Spawn:
+    PLAY B 5 
+    Loop
+  Pain:
+    PLAY G 4
+    PLAY G 4 A_Pain
+    Goto Spawn
+  }
+}
+
+Actor Crow1
+{
+	Health 1
+	Mass 99999
+	+NODAMAGETHRUST
+    +DONTBLAST	
+	+SHOOTABLE
+	+NOBLOOD
+  States
+  {
+  Spawn:
+	TNT1 A 0 A_Jump(100, "Idle") 
+    CROW BBBBBBBBBBBBBBBBBBBBFFFFFFFFFFBBBBBBBBBBBBBBBBBBBB 2
+    Loop
+  Idle:
+    CROW CCCCCDDDDDEEEEEDDDDDEEEEEDDDDDCCCCC 2 
+	Goto Spawn
+	Death:
+	NULL A 0 A_Stop
+	TNT1 A 0 A_PlaySound("Weapons/RavenStaff/RavenDeath")
+	TNT1 A 0 A_SpawnItemEx("Flying_Blood",0,0,0)
+	TNT1 AAA 0 A_SpawnItemEx("RavenFeather", 0, 0, 0, frandom(1, 2), 0, frandom(1, 2), frandom(0, 360), 128)
+	TNT1 AAA 0 A_SpawnItemEx("RavenFeather", 0, 0, 0, frandom(1, 2), 0, frandom(1, 2), frandom(0, 360), 128)
+	TNT1 AAA 0 A_SpawnItemEx("RavenFeather", 0, 0, 0, frandom(1, 2), 0, frandom(1, 2), frandom(0, 360), 128)
+	TNT1 AAA 0 A_SpawnItemEx("RavenFeather", 0, 0, 0, frandom(1, 2), 0, frandom(1, 2), frandom(0, 360), 128)
+	TNT1 AAA 0 A_SpawnItemEx("RavenFeather", 0, 0, 0, frandom(1, 2), 0, frandom(1, 2), frandom(0, 360), 128)
+	Stop
+  }
+}
+
+Actor Crow2
+{
+	Health 1
+	Mass 99999
+	+NODAMAGETHRUST
+    +DONTBLAST	
+	+SHOOTABLE
+	+NOBLOOD
+  States
+  {
+  Spawn:
+	TNT1 A 0 A_Jump(100, "Idle") 
+    CROW GGGGGGGGGGGGGGGGGGGGKKKKKKKKKKGGGGGGGGGGGGGGGGGGGG 2
+    Loop
+  Idle:
+    CROW HHHHHIIIIIJJJJJIIIIIJJJJJIIIIIHHHHH 2 
+	Goto Spawn
+	Death:
+	NULL A 0 A_Stop
+	TNT1 A 0 A_PlaySound("Weapons/RavenStaff/RavenDeath")
+	TNT1 A 0 A_SpawnItemEx("Flying_Blood",0,0,0)
+	TNT1 AAA 0 A_SpawnItemEx("RavenFeather", 0, 0, 0, frandom(1, 2), 0, frandom(1, 2), frandom(0, 360), 128)
+	TNT1 AAA 0 A_SpawnItemEx("RavenFeather", 0, 0, 0, frandom(1, 2), 0, frandom(1, 2), frandom(0, 360), 128)
+	TNT1 AAA 0 A_SpawnItemEx("RavenFeather", 0, 0, 0, frandom(1, 2), 0, frandom(1, 2), frandom(0, 360), 128)
+	TNT1 AAA 0 A_SpawnItemEx("RavenFeather", 0, 0, 0, frandom(1, 2), 0, frandom(1, 2), frandom(0, 360), 128)
+	TNT1 AAA 0 A_SpawnItemEx("RavenFeather", 0, 0, 0, frandom(1, 2), 0, frandom(1, 2), frandom(0, 360), 128)
+	Stop
+  }
+}
+
+ACTOR Crab
+{
+	Health 1
+	Scale 0.40
+	Radius 5
+	Height 5
+	Mass 99999
+	+NODAMAGETHRUST
+    +DONTBLAST	
+	+SHOOTABLE
+	+NOBLOOD
+	-SOLID
+	States
+	{
+	  Spawn:
+		TNT1 A 0 A_Jump(100, "Idle") 
+		CRAB KKKKKKKKKKLLKKKKKKKKKKLLMMLLMM 4
+		Loop
+	Idle:
+		CRAB KKKKKKKKKKLLKKKKKKKKKKLLMMLLMM 4
+		Goto Spawn		
+	  Death:
+		TNT1 A 0 A_SpawnItemEx ("Flying_Blood",0,0,10)
+		Stop
+	}
+}
+
+ACTOR Firefly
+{
+	Health 1
+	Scale 0.40
+	Radius 5
+	MONSTER
+	-SOLID
+	+FRIENDLY
+	+FLOAT
+	+NOGRAVITY
+	+SPAWNFLOAT
+    +DONTBLAST	
+	+SHOOTABLE
+	+NOLIFTDROP
+	+FLOATBOB
+	States
+	{
+	  Spawn:
+		FFLY ABCDABEF 2
+		Loop
+	  Death:
+	    NULL A 0 A_Scream
+		TNT1 A 0 A_SpawnItemEx ("Flying_Blood",0,0,10)
+		TNT1 A 0 A_NoBlocking 
+		TNT1 A 0
+		Stop
+	}
+}
+
+ACTOR WanderFirefly
+{
+	Health 1
+	Scale 0.40
+	Radius 5
+	Speed 1
+	MONSTER
+	-SOLID
+	+FRIENDLY
+	+FLOAT
+	+NOGRAVITY
+	+SPAWNFLOAT
+    +DONTBLAST	
+	+SHOOTABLE
+	+NOLIFTDROP
+	+FLOATBOB
+	States
+	{
+	  Spawn:
+		FFLY ABCDABEF 2 A_Wander
+		Loop
+	  Death:
+	    NULL A 0 A_Scream
+		TNT1 A 0 A_SpawnItemEx ("Flying_Blood",0,0,10)
+		TNT1 A 0 A_NoBlocking 
+		TNT1 A 0
+		Stop
+	}
+}
+
+ACTOR HarmlessBat replaces Bat
+{
+  Speed 5
+  Radius 3
+  Height 3
+  +NOBLOCKMAP
+  +NOGRAVITY
+  +MISSILE
+  +NOTELEPORT
+  +CANPASS
+  +FLOAT
+
+  States
+  {
+  Spawn:
+    ABAT A 0 A_PlaySound("BatScream",CHAN_6,0.6,1,2.5)
+    ABAT A 0 A_ChangeFlag("FloatBob", 1)
+    ABAT ABCABCABCABCABC 2
+    ABAT A 0 A_StopSound(CHAN_6)
+    ABAT ABCABCABCABCABCABCABC 2
+    Loop
+  Death:
+    ABAT A 2
+    Stop
+  }
+}
+
+ACTOR HangingBat 2238
+{
+	Health 5
+	Radius 5
+	Height 15
+	+SPAWNCEILING
+	+NOGRAVITY
+	+NODAMAGETHRUST
+    +DONTBLAST	
+	+SHOOTABLE
+  States
+  {
+  Spawn:
+     BFAM KL 10 
+	 Loop
+  Death:
+	    NULL A 0 A_Scream
+		TNT1 A 0 A_SpawnItemEx("Flying_Blood",0,0,10)
+		TNT1 A 0 A_NoBlocking 
+		TNT1 A 0
+    Stop
+  }
+}
+
+ACTOR CoD_HangingCorpse 2239 //Hanging corpse from Heretic
+{
+  Radius 8
+  Height 104
+  +SOLID
+  +SPAWNCEILING
+  +NOGRAVITY
+  States
+  {
+  Spawn:
+    HCOR A -1
+    Stop
+  }
+}
+
+ACTOR JumpingFish
+{
+	+RANDOMIZE
+	-SOLID
+	//$Category "Shadowcaster"
+	States
+	{
+	  Spawn:
+	    JFSH A 0 A_Jump(128,2)
+		TNT1 A 15
+		TNT1 A 1 A_PlaySound("world/watersplash")
+		JFSH ABCDE 4
+		TNT1 A 1 A_PlaySound("world/watersplash")
+		TNT1 A 225
+		Loop
+	}
+}
+
+ACTOR MayorVillager
+{
+  Radius 15
+  Height 55
+  +SOLID
+  States
+  {
+  Spawn:
+    KING A 5 
+    Loop
+  }
+}
+
+ACTOR MayorVillager2: MayorVillager
+{
+  States
+  {
+  Spawn:
+    KING A 5 
+    Loop
+  }
+}

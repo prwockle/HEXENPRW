@@ -1,0 +1,57 @@
+# The voice-over lines (tools\voicelib.ps1 and the build use this file).
+#
+#   npc  | <actor class> | <who he or she is>                    the village people: their LINES are read from the map itself (Cult of Despair, MAP10), only this description is kept here
+#   shop | <file id> | <who speaks> | <when> | <the line>         the merchants: these lines are ours, and Shop.zs plays them (file id = street_* or ettin_*)
+#   cnpc | <actor class> | <who he or she is>                    the Merchant Cave's people (MAP08): their LINES are read from the map (Strife-style conversation), only this description is kept here; their file ids are cave_soldier_N, cave_soldier_reward_N, cave_monk_N, cave_arabelle_N (tools\voicelib.ps1)
+#   cave | <file id> | <where he stands> | <the line>             the welcomes of the Merchant Cave (MAP08): the words are the map's own on-screen message, Shop.zs plays the recording from the merchant (file id = cave_welcome_N)
+#
+# Plain ASCII please (no curly quotes, no long dashes). The file id is the name of the recording: it must not change.
+
+npc|BigHead3|Unmaoi Statue: a talking statue that gives tips
+npc|Villager01|Villager in brown clothes: the first person you talk to, he tells you where you are
+npc|Villager02|Monk, sitting down
+npc|Villager03|Guard with a shield: sends you to the cultists' camp in Spaurus Field
+npc|Villager04|Mage in brown clothes (a healer)
+npc|Villager05|Villager in green clothes with a scythe
+npc|Villager06|Red soldier, off duty
+npc|Villager07|Villager in red clothes (has had a few drinks)
+npc|Villager08|Villager in blue clothes: wants to swap Boots of Speed for a Disc of Repulsion
+npc|Villager09|Villager in green clothes: has news about the destroyed homes
+npc|Villager11|Green soldier: talks about the Dreaded Burrow
+npc|Villager12|Guard who will not let you out of the village until you find the weapon in the Bottom of the Well
+npc|Villager18|Guard, comes back when you have killed the cultists in the camp
+npc|Villager23|Guard, comes back when you have found the weapon in the Bottom of the Well
+npc|WanderMage|Mage in blue who walks about
+npc|WanderVillager|Villager in brown clothes who walks about (knows the old well)
+npc|FighterVillager|A fighter who boasts about his sword
+npc|Barman|The barman of the tavern
+
+# ---- the merchants -------------------------------------------------------------------------------------------------------------------------------------------------------------
+# Street Merchant = Wrath of Cronos' merchant (the one that turns up in the open and at the stalls). Ettin Merchant = Cult of Despair's merchant, an ettin.
+shop|street_greet|Street Merchant|you open his shop window|Step right up, traveler! Take a look at my wares.
+shop|street_bought|Street Merchant|you buy something|A fine choice! Pleasure doing business.
+shop|street_sold|Street Merchant|you sell something|Hmm, I can find a buyer for that. Here is your coin.
+shop|street_broke|Street Merchant|you cannot pay|Not enough gold, friend. Come back when your purse is heavier.
+shop|street_full|Street Merchant|you cannot carry any more of it|You cannot carry any more of those. Your pack is full!
+shop|street_wont|Street Merchant|you try to sell something he will not buy|Sorry, I will not buy that.
+shop|street_bye|Street Merchant|you close the window|Safe travels, and mind the road!
+shop|ettin_greet|Ettin Merchant|you open his shop window|Hrrm. Ettin has goods. You have gold? Look.
+shop|ettin_bought|Ettin Merchant|you buy something|Good trade. Ettin likes gold.
+shop|ettin_sold|Ettin Merchant|you sell something|Ettin takes it. Here, gold.
+shop|ettin_broke|Ettin Merchant|you cannot pay|No gold, no goods. Ettin does not give for free.
+shop|ettin_full|Ettin Merchant|you cannot carry any more of it|Your hands are full. Ettin cannot give you more.
+shop|ettin_wont|Ettin Merchant|you try to sell something he will not buy|Ettin does not want that. Bring something else.
+shop|ettin_bye|Ettin Merchant|you close the window|Go now. Come back with more gold.
+
+# ---- the Merchant Cave (the first merchant area, map 8) ------------------------------------------------------------------------------------------------------------------------
+# Three Street Merchants stand in different parts of the cave. When you walk into the part of the cave they watch over, the map shows a one-line welcome on the screen (an ACS script; the words below are exactly that text).
+# The number is the order in which you meet them: 1 where you arrive, 2 at the north end, 3 at the west end.
+cave|cave_welcome_1|the merchant where you arrive in the cave|Greetings traveller! Welcome to my shop!
+cave|cave_welcome_2|the merchant at the north end of the cave|Hello stranger! Welcome to my shop!
+cave|cave_welcome_3|the merchant at the west end of the cave (the Wasteland side)|Oh! An outlander crossing the Wasteland. Welcome!
+
+# The people of the Merchant Cave who talk (a conversation window, like the villagers). Soldier = Villager11, Monk = Villager19, Arabelle = FemaleWitch.
+cnpc|Villager11|Soldier in green: lost his friends in the Crossbone Graveyard and offers 100 gold for killing the Undead Knight Ghosts there
+cnpc|Villager14|Aaladorn again, after you have killed the Undead Knight Ghosts for him: the reward conversation (he gives you 100 gold)
+cnpc|Villager19|Monk: left a Research Scroll behind in the Direwood Castle; pays with a Parthoris Yellow Gizmo
+cnpc|FemaleWitch|Arabelle, a witch who trades rare items for Golden Tokens (the cave has two more Arabelles, FemaleWitch2 and FemaleWitch3, with other opening words; they are not listed)

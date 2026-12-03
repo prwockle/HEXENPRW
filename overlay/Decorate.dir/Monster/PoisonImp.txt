@@ -1,0 +1,126 @@
+Actor PoisonImpVIEJO {
+	Obituary "%o suffered a terrible fate thanks to a poison imp."
+	PainChance "Convert", 255
+	Dropitem "ReagentGreen" 64
+	DropItem "Money" 128
+    DropItem "Money" 64
+	/*+NODAMAGETHRUST*/
+	health 80
+	Radius 16
+	Height 36
+	Mass 50
+	Speed 10
+	PainChance 200
+	Monster
+	+FLOAT
+	+NOGRAVITY
+	+MISSILEMORE
+	+SPAWNFLOAT
+	/*+NODAMAGETHRUST*/
+	SeeSound "himp/sight"
+	AttackSound "himp/attack"
+	PainSound "himp/pain"
+	DeathSound "himp/death"
+	ActiveSound "himp/active"
+	Damagetype "Physical"
+	Meleerange 46
+	Species "Zombieman"
+	Tag "Poison Gargoyle"
+	States
+	{
+	Spawn:
+		PIMP A 0
+		PIMP A 0 ACS_NamedExecuteAlways("WOC Monster Init", 0, 36)//increase health on higher difficulties
+	Idle:
+	    PIMP A 0 A_CheckFloor(6)
+		PIMP A 0 A_ChangeFlag("FloatBob", 1)
+		PIMP ABCB 10 A_Look
+		Loop
+		PIMP A 0 A_ChangeFlag("FloatBob", 0)
+		Goto Idle+2
+	Pain.Morale:
+		TNT1 A 0 A_Changeflag("Frightened", 1)
+		Goto Pain
+	Pain.Convert:
+		TNT1 A 0 A_JumpIfInTargetInventory("Visions",Random(0,3),"ConvertMe")
+		goto Pain
+	ConvertMe:
+		TNT1 A 0 ACS_ExecuteAlways(WOC_VISIONSSCRIPT,0,0,0,0)
+		goto See
+	See:
+		PIMP A 0 A_CheckFloor(10)
+		PIMP A 0 A_ChangeFlag("FloatBob", 1)
+		PIMP A 2 A_Chase
+		PIMP A 3 A_Chase
+		PIMP B 2 A_Chase
+		PIMP B 3 A_Chase
+		PIMP C 2 A_Chase
+		PIMP C 3 A_Chase
+		PIMP B 2 A_Chase
+		PIMP B 3 A_Chase
+		Loop
+		PIMP A 0 A_ChangeFlag("FloatBob", 0)
+		Goto See+2
+	Pain:
+		PIMP G 3
+		PIMP G 3 A_Pain
+		Goto See
+	Melee:
+		PIMP DE 5 A_FaceTarget
+		PIMP F 6 A_CustomMeleeAttack(ACS_NamedExecuteWithResult("WOC Monster Damage Scale",ACTIVATOR,FRandom(5,12)), "himp/attack", "himp/attack", "Poison")
+		Goto See
+	Missile:
+		PIMP A 0 A_Jump(128, 5)
+		PIMP A 0 A_JumpIfCloser(256, 1)
+		Goto See
+		PIMP A 10 A_FaceTarget
+		PIMP C 15 A_SkullAttack
+		PIMP C 0 A_Stop
+		Goto See
+		PIMP DE 5 A_FaceTarget
+		PIMP F 6 A_CustomMissile("PoisonImpFireball", 10, 0)
+		Goto See
+	Death:
+		PIMP G 0 A_ChangeFlag("FloatBob", 0)
+		PIMP G 1
+		PIMP G 1 A_SpawnItemEx ("GIB1", 0, 0, random(0,42), 0, 0, random(2,6), random(0,360), 128)
+		PIMP G 1 A_SpawnItemEx ("GIB2", 0, 0, random(0,42), 0, 0, random(2,6), random(0,360), 128)
+		PIMP G 1 A_SpawnItemEx ("GIB3", 0, 0, random(0,42), 0, 0, random(2,6), random(0,360), 128)
+		PIMP H 1 A_SpawnItemEx ("GIB4", 0, 0, random(0,42), 0, 0, random(2,6), random(0,360), 128)
+		PIMP H 1 A_SpawnItemEx ("GIB5", 0, 0, random(0,42), 0, 0, random(2,6), random(0,360), 128)
+		PIMP H 1 A_SpawnItemEx ("GIB2", 0, 0, random(0,42), 0, 0, random(2,6), random(0,360), 128)
+		PIMP H 2
+		Wait
+	Crash:
+		PIMP H 0 A_ChangeFlag("NOGRAVITY", 0)
+		PIMP H 0 A_ChangeFlag("FloatBob", 0)
+		PIMP HH 0 A_SpawnItemEx("GIB5", 0, 0, random(0,42), 0, 0, random(2,6), random(0,360), 128)
+		PIMP H 0 A_JumpIfHealthLower(-60,"XCrash")
+		PIMP I 5
+		PIMP J 5
+		PIMP K 5 A_NoBlocking
+		PIMP L -1
+		Stop
+	XDeath:
+		PIMP S 0 A_ChangeFlag("FloatBob", 0)
+		PIMP S 0 A_ChangeFlag("SOLID",0)
+		PIMP S 0 A_ChangeFlag("FLOORCLIP",0)
+		PIMP S 0 A_ChangeFlag("NOGRAVITY",1)
+		PIMP S 5
+		PIMP TU 5
+		PIMP V 5 A_Gravity
+		PIMP W 5 
+		Wait
+	XCrash:
+		PIMP X 5 A_ChangeFlag("FloatBob", 0)
+		PIMP Y 5 A_NoBlocking
+		PIMP Z -1
+		Stop
+	Ice:
+		"----" H 0 A_ChangeFlag("FloatBob", 0)
+		"----" G 5 A_GenericFreezeDeath
+		"----" G 1 A_FreezeDeathChunks
+		Wait
+	}
+}
+

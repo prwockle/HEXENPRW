@@ -1,0 +1,127 @@
+Actor CentaurWarChiefVIEJO : CentaurLeader {
+	Scale 1.2
+	Health 800
+	Speed 16
+	Translation "67:80=122:145", "146:163=164:185"
+	+BOSSDEATH
+	/*+NODAMAGETHRUST*/
+	Dropitem "ArtiEmptyFlask" 32
+	Dropitem "ArtiYellowFlask" 32  
+	Dropitem "ReagentRed" 64
+	DropItem "Armour2" 8
+	DropItem "Money" 256
+	DropItem "Money" 128	
+	DropItem "Money" 64
+	DropItem "Money" 32	
+	DropItem "Money1" 32
+	Tag "Centaur Warchief"
+	Obituary "%o was reduced to ash by the Centaur Warchief."
+	States {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 ACS_NamedExecuteAlways("WOC Monster Init", 0, 65, 0)
+		Idle:
+			SLGH AB 10 A_Look
+		Loop
+		See:
+			SLGH ABCD 4 A_Chase
+		Loop		
+		Pain:
+			SLGH G 12 A_Pain
+			SLGH G 0 A_SetReflectiveInvulnerable
+			SLGH G 0 A_Jump(128, "FinishUp")
+			SLGH E 10 A_FaceTarget
+			TNT1 A 0 A_JumpIfCloser(224, "GroundPain")
+			SLGH F 2 Bright A_CustomMissile("CentaurWarChiefFireball",45,-4,-9)
+			SLGH F 2 Bright A_CustomMissile("CentaurWarchiefFireball",45,-4,-4)
+			SLGH F 2 Bright A_CustomMissile("CentaurWarchiefFireball",45,-4,0)
+			SLGH F 2 Bright A_CustomMissile("CentaurWarchiefFireball",45,-4,4)
+			SLGH F 2 Bright A_CustomMissile("CentaurWarchiefFireball",50,-4,9)
+			SLGH E 6 A_FaceTarget
+		Melee:
+			SLGH H 5 A_FaceTarget
+			SLGH I 0 A_PlayWeaponSound("")
+			SLGH I 4 A_FaceTarget
+			SLGH J 7 A_CustomMeleeAttack(ACS_NamedExecuteWithResult("WOC Monster Damage Scale",ACTIVATOR,FRandom(16,22)), "CentaurAttack", "", "Physical")
+		Goto See
+		FinishUp:
+			SLGH EEEEEEEEEEEEEEE 5 A_CentaurDefend
+			SLGH E 1 A_UnsetReflectiveInvulnerable
+		Goto See
+		GroundPain:
+			SLGH F 0 A_PlaySound("MaulatorHamSwing")
+			SLGH F 8 Bright A_CustomMissile("CentaurWarChiefFX1",45,-4,0,0)
+		Goto FinishUp
+		Missile:
+			TNT1 A 0 A_JumpIfCloser(224, "Ground")
+		Air:
+			SLGH E 15 A_FaceTarget
+			SLGH F 0 A_PlaySound("DragonAttack")
+			SLGH F 0 A_Jump(128, "OtherSide")
+			SLGH F 2 Bright A_CustomMissile("CentaurWarChiefFireball",45,-4,-9)
+			SLGH F 2 Bright A_CustomMissile("CentaurWarchiefFireball",45,-4,-4)
+			SLGH F 2 Bright A_CustomMissile("CentaurWarchiefFireball",45,-4,0)
+			SLGH F 2 Bright A_CustomMissile("CentaurWarchiefFireball",45,-4,4)
+			SLGH F 2 Bright A_CustomMissile("CentaurWarchiefFireball",45,-4,9)
+			SLGH E 10 A_FaceTarget
+		Goto See
+		OtherSide:
+			SLGH F 2 Bright A_CustomMissile("CentaurWarchiefFireball",45,-4,9)
+			SLGH F 2 Bright A_CustomMissile("CentaurWarchiefFireball",45,-4,4)
+			SLGH F 2 Bright A_CustomMissile("CentaurWarchiefFireball",45,-4,0)
+			SLGH F 2 Bright A_CustomMissile("CentaurWarchiefFireball",45,-4,-4)
+			SLGH F 2 Bright A_CustomMissile("CentaurWarchiefFireball",45,-4,-9)
+			SLGH E 10 A_FaceTarget
+		Goto See
+		Ground:
+			SLGH E 10 A_FaceTarget
+			SLGH F 0 A_PlaySound("MaulatorHamSwing")
+			SLGH F 8 Bright A_CustomMissile("CentaurWarChiefFX1",45,-4,0,0)
+			SLGH E 15 A_FaceTarget
+			SLGH F 0 A_PlaySound("MaulatorHamSwing")
+			SLGH F 8 Bright A_CustomMissile("CentaurWarChiefFX1",45,-4,0,0)
+			SLGH E 10 A_FaceTarget
+		Goto See
+		Death:
+			SLGH K 4
+			SLGH L 4 A_Scream
+			SLGH MN 4
+			SLGH O 4 A_NoBlocking
+			SLGH PQ 4
+			SLGH R 4 A_QueueCorpse
+			SLGH S 4
+			SLGH T -1
+		Stop
+		XDeath:
+			STXD A 4 A_SpawnItemEx("GIBBER")
+			STXD B 4 A_NoBlocking
+			STXD C 0 A_SpawnItemEx("CentaurWarchiefSword", 0, 0, 45, 1 + random[CentaurDrop](-128,127)*0.03125,
+						   1 + random[CentaurDrop](-128,127)*0.03125, 8 + random[CentaurDrop](0,255)*0.015625, 270, SXF_TRANSFERTRANSLATION|SXF_TRANSFERSCALE)
+			STXD C 4 A_SpawnItemEx("CentaurWarchiefShield", 0, 0, 45, 1 + random[CentaurDrop](-128,127)*0.03125,
+						   1 + random[CentaurDrop](-128,127)*0.03125, 8 + random[CentaurDrop](0,255)*0.015625, 90, SXF_TRANSFERTRANSLATION|SXF_TRANSFERSCALE)
+			STXD D 3 A_Scream
+			STXD E 4 A_QueueCorpse
+			STXD F 3
+			STXD G 4
+			STXD H 3
+			STXD I 4
+			STXD J 3
+			STXD K -1 //A_BossDeath
+		Stop
+		Ice:
+			"----" G 5 A_GenericFreezeDeath
+			"----" G 1 A_FreezeDeathChunks
+		Wait
+		Raise:
+			TNT1 A 0 ACS_NamedExecuteAlways("WOC Monster Init",0,75,WOC_STAT)
+			SLGH SRQPONMLK 4
+		goto See
+	}
+}
+
+
+
+
+
+
+
