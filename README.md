@@ -133,5 +133,5 @@ https://discord.com/users/103656897713807360
 
 The code, tools, launcher and documentation written for this mod pack are released under the [MIT licence](LICENSE). Not covered by it: the voice recordings in /voice (all rights reserved; they are here so the mod can play them) and the few files edited or generated from Wrath of Cronos and Cult of Despair, which remain their authors' work ([THIRD-PARTY.md](THIRD-PARTY.md) lists them).
 
-Attempts were made to contact those authors for their blessing but were unsuccessful - **Any file will be removed at its author's request.** Write to perrowack@pm.me for any reason!
+ElPoder36 has given this project the green light. **Any file will be removed at its author's request.** Write to perrowack@pm.me for any reason!
 
