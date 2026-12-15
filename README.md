@@ -1,6 +1,6 @@
 # ***<img src="screenshots/banner.png">***
 
-# ***HEXEN PRWOCKLE v1***
+# ***HEXEN PRWOCKLE v1.1***
 
 ### ***WRATH OF CRONOS V7 + CULT OF DESPAIR V4***
 
@@ -58,18 +58,17 @@ Three skill trees of its own (Shape Mastery to Shape Intensity, Method Acting to
 
 ***\_\_\_\_\_INSTALL / HOW TO PLAY***
 
-Download the latest release and unzip it somewhere you can write to (not *Program Files*). The original mods and games are not included here: you download them yourself and a one-time setup builds the playable mod on your PC. Your original files are only read, never changed.
+Download the latest release (the .zip) and unzip it somewhere you can write to (not *Program Files*). It already holds ElPoder36's Wrath of Cronos 7.0.1 and Cult of Despair 4.1 in its /upstream folder, included unchanged with his permission. A one-time setup builds the playable mod from them on your PC. Your original files are only read, never changed.
 
 
 
-To play this mod, you need the following files placed in your /upstream folder:
+To play this mod, you only need to add:
 
-1. ElPoder36's [CultofDespairWOC4.1.pk3](https://www.moddb.com/mods/wrath-of-cronos-hard-unofficial-version/downloads/cultofdespairwoc41)
-2. ElPoder36's [woc\_v7.0.1HexHer.pk3](https://www.moddb.com/mods/wrath-of-cronos-hard-unofficial-version/downloads/cultofdespairwoc41)
-3. Your own legal copy of HEXEN.WAD
-4. The UZDoom 5.0.3 engine: [Windows-UZDoom-Release-x86\_64.zip](https://github.com/UZDoom/UZDoom/releases/tag/5.0.3) (leave it zipped)
+1. Your own legal copy of HEXEN.WAD, placed in the /upstream folder
 
-Once you have those files, run **Setup.bat** (once; it takes a few minutes), then just run the **HEXENPRW Launcher** to play!
+Then run **Setup.bat** (once; it takes a few minutes, and it downloads the [UZDoom 5.0.3](https://github.com/UZDoom/UZDoom/releases/tag/5.0.3) engine for you and checks it), then just run the **HEXENPRW Launcher** to play!
+
+If you downloaded the source code from GitHub instead of the release, the /upstream folder starts empty: [upstream/README.txt](upstream/README.txt) lists the files to put there, including ElPoder36's [CultofDespairWOC4.1.pk3](https://www.moddb.com/mods/wrath-of-cronos-hard-unofficial-version/downloads/cultofdespairwoc41) and [woc\_v7.0.1HexHer.pk3](https://www.moddb.com/mods/wrath-of-cronos-hard-unofficial-version/downloads/cultofdespairwoc41).
 
 If Windows warns you about running a downloaded script, every script is in this repository for you to read. Windows only.
 
@@ -84,7 +83,7 @@ The launcher's buttons:
 
 
 
-For online co-op everyone needs the same version of this mod, set up with the same versions of the original files. The game uses UDP port 5029: allow it through your firewall, and for play over the internet the host also needs it forwarded.
+For online co-op everyone needs the same version of this mod (and, if you added campaign packs, the same ones). The game uses UDP port 5029: allow it through your firewall, and for play over the internet the host also needs it forwarded.
 
 
 
@@ -131,7 +130,7 @@ https://discord.com/users/103656897713807360
 
 ***\_\_\_\_\_LICENSE***
 
-The code, tools, launcher and documentation written for this mod pack are released under the [MIT licence](LICENSE). Not covered by it: the voice recordings in /voice (all rights reserved; they are here so the mod can play them) and the few files edited or generated from Wrath of Cronos and Cult of Despair, which remain their authors' work ([THIRD-PARTY.md](THIRD-PARTY.md) lists them).
+The code, tools, launcher and documentation written for this mod pack are released under the [MIT licence](LICENSE). Not covered by it: the voice recordings in /voice (all rights reserved; they are here so the mod can play them) and everything that comes from Wrath of Cronos and Cult of Despair: the two files in /upstream (included unchanged in the release zip) and the few files edited or generated from them, which remain their authors' work ([THIRD-PARTY.md](THIRD-PARTY.md) lists them).
 
 ElPoder36 has given this project the green light. **Any file will be removed at its author's request.** Write to perrowack@pm.me for any reason!
 

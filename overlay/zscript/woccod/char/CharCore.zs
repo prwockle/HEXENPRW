@@ -70,9 +70,26 @@ class CharInfo
 		if (s.abPts[k] > 0 && Has(mo, "SkillPoint") < s.abPts[k]) return String.Format("Needs %d skill points spent (you have spent %d).", s.abPts[k], Has(mo, "SkillPoint"));
 		// a skill may need its parent at a rank above 1 (abPreRank: the Shapeshifter's second skills need the first at the highest rank, 10)
 		int need = s.abPreRank[k];
-		if (s.abPre1[k] != "" && Has(mo, s.abPre1[k]) < need) return need > 1 ? String.Format("Needs %s at rank %d first.", AbilityByItem(cls, s.abPre1[k]), need) : String.Format("Needs %s learned first.", AbilityByItem(cls, s.abPre1[k]));
-		if (s.abPre2[k] != "" && Has(mo, s.abPre2[k]) < need) return need > 1 ? String.Format("Needs %s at rank %d first.", AbilityByItem(cls, s.abPre2[k]), need) : String.Format("Needs %s learned first.", AbilityByItem(cls, s.abPre2[k]));
+		if (s.abPre1[k] != "" && !PreMet(mo, s.abPre1[k], need)) return need > 1 ? String.Format("Needs %s at rank %d first.", PreNames(cls, s.abPre1[k]), need) : String.Format("Needs %s learned first.", PreNames(cls, s.abPre1[k]));
+		if (s.abPre2[k] != "" && !PreMet(mo, s.abPre2[k], need)) return need > 1 ? String.Format("Needs %s at rank %d first.", PreNames(cls, s.abPre2[k]), need) : String.Format("Needs %s learned first.", PreNames(cls, s.abPre2[k]));
 		return "";
+	}
+
+	// a requirement is one skill ("HookShot") or several of which any one will do ("Enfeeble|SummonShadow|Blight", the Necromancer's Darkness)
+	clearscope static bool PreMet(Actor mo, String spec, int need)
+	{
+		Array<String> opts;
+		spec.Split(opts, "|");
+		for (int i = 0; i < opts.Size(); i++) if (Has(mo, opts[i]) >= need) return true;
+		return false;
+	}
+	clearscope static String PreNames(int cls, String spec)
+	{
+		Array<String> opts;
+		spec.Split(opts, "|");
+		String r = "";
+		for (int i = 0; i < opts.Size(); i++) r = r .. (i == 0 ? "" : (i == opts.Size() - 1 ? " or " : ", ")) .. AbilityByItem(cls, opts[i]);
+		return r;
 	}
 
 	// ---- the path (specialisation): -1 none, else 0-2 ----
@@ -151,7 +168,8 @@ class CharHandler : EventHandler
 		else if (e.Name == "char_mix")
 		{
 			int a = e.Args[0], b = e.Args[1];
-			if (a < 0 || a > 10 || b < 0 || b > 10) return;
+			int nf = CharInfo.S().flCount;
+			if (a < 0 || a >= nf || b < 0 || b >= nf) return;
 			mo.A_CallSpecial(226, 612, 0, a, b);                    // Wrath of Cronos' own mixing script: checks the flasks, rolls the chance, makes the flask
 		}
 		else if (e.Name == "char_legacy")

@@ -1,5 +1,8 @@
 Put the original files here. They are never modified: the build only reads them.
 
+(The ready-to-play download from the Releases page already has the two REQUIRED mod files in this folder; add HEXEN.WAD and run Setup.bat. This list is for everyone who builds from the
+source code on GitHub, where this folder starts empty.)
+
 REQUIRED
   woc_v7.0.1HexHer.pk3                   110,445,013 bytes   (Wrath of Cronos 7.0.1: Thetis, ElPoder36)
       https://www.moddb.com/mods/wrath-of-cronos-hard-unofficial-version/downloads/cultofdespairwoc41
@@ -9,9 +12,13 @@ REQUIRED
       SHA-256 68F97D8D10555BC5BA7452867470DBFE68A3E096B1B03E40016382C585B3750D
   HEXEN.WAD                               20,083,672 bytes   (Hexen: from your own copy of the game)
       SHA-256 F74B857076B3FFE2597D0E05BDECC687496E6E8A9582D7A47DB681E0E78E4001
-  Windows-UZDoom-Release-x86_64.zip       29,337,585 bytes   (UZDoom 5.0.3, the official release; leave it zipped)
+
+THE ENGINE (nothing to do: the setup downloads it)
+  Windows-UZDoom-Release-x86_64.zip       29,337,585 bytes   (UZDoom 5.0.3, the official release)
       https://github.com/UZDoom/UZDoom/releases/tag/5.0.3
       SHA-256 3A41131845415BC4BB5474F8DE301A77736BD858E2AB489926325A2675E8263F
+  The setup downloads this file from that page and checks the SHA-256. If you have no internet connection on that PC, or prefer to download it yourself,
+  put the zip here (leave it zipped) before you run Setup.bat; Setup.bat -NoDownload never downloads anything.
 
 OPTIONAL
   ANW.pk3                                 75,581,731 bytes   (A New World v1.0A: ArgonianLord)

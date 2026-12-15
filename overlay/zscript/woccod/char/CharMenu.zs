@@ -152,7 +152,7 @@ class WoCoDCharMenu : WoCoDWindow
 			MenuSound("menu/cursor");
 			break;
 		case ID_RECIPE:
-			flaskA = arg / 11; flaskB = arg % 11;
+			flaskA = arg / CharInfo.S().flCount; flaskB = arg % CharInfo.S().flCount;
 			MenuSound("menu/cursor");
 			break;
 		case ID_MIX:
@@ -193,7 +193,7 @@ class WoCoDCharMenu : WoCoDWindow
 			else if (page == PG_SKILLS) selNode = (selNode + max(1, SkillCount()) - 1) % max(1, SkillCount());
 			else if (page == PG_EQUIP) selEq = (selEq + 9 + bagKind.Size()) % (10 + bagKind.Size());
 			else if (page == PG_PATH) selPath = (max(selPath, 0) + 2) % 3;
-			else if (page == PG_ALCHEMY) selFlask = (selFlask + 10) % 11;
+			else if (page == PG_ALCHEMY) selFlask = (selFlask + CharInfo.S().flCount - 1) % CharInfo.S().flCount;
 			MenuSound("menu/cursor");
 			return true;
 		case MKEY_Down:
@@ -201,7 +201,7 @@ class WoCoDCharMenu : WoCoDWindow
 			else if (page == PG_SKILLS) selNode = (selNode + 1) % max(1, SkillCount());
 			else if (page == PG_EQUIP) selEq = (selEq + 1) % (10 + bagKind.Size());
 			else if (page == PG_PATH) selPath = (max(selPath, 0) + 1) % 3;
-			else if (page == PG_ALCHEMY) selFlask = (selFlask + 1) % 11;
+			else if (page == PG_ALCHEMY) selFlask = (selFlask + 1) % CharInfo.S().flCount;
 			MenuSound("menu/cursor");
 			return true;
 		case MKEY_Enter:
@@ -495,6 +495,7 @@ class WoCoDCharMenu : WoCoDWindow
 		{
 			treeDepth[a] = 0; treeRow[a] = 0; treePre1[a] = -1; treePre2[a] = -1;
 			if (a >= n) continue;
+			// (a requirement of the form "A|B|C", any one of several, is drawn as a root: the skill's own text asks only for skill points)
 			String p1 = s.abPre1[c * 16 + a], p2 = s.abPre2[c * 16 + a];
 			for (int b = 0; b < n; b++)
 			{
@@ -641,7 +642,7 @@ class WoCoDCharMenu : WoCoDWindow
 		if (reqs != "")
 		{
 			int need = s.abPreRank[k];
-			bool ok = (s.abPts[k] <= mo.CountInv("SkillPoint")) && (s.abPre1[k] == "" || mo.CountInv(s.abPre1[k]) >= need) && (s.abPre2[k] == "" || mo.CountInv(s.abPre2[k]) >= need);
+			bool ok = (s.abPts[k] <= mo.CountInv("SkillPoint")) && (s.abPre1[k] == "" || CharInfo.PreMet(mo, s.abPre1[k], need)) && (s.abPre2[k] == "" || CharInfo.PreMet(mo, s.abPre2[k], need));
 			int n = Para(SmallFont, ok ? Font.CR_GREEN : Font.CR_RED, rx + 6, ty, rw - 12, reqs, 0.65, 2, 7.);
 			ty += n * 7. + 1.;
 		}
@@ -731,10 +732,11 @@ class WoCoDCharMenu : WoCoDWindow
 		Text(SmallFont, Font.CR_GOLD, x + 8, y + 4, "Alchemy", 0.9, true);
 		TextR(SmallFont, Font.CR_GRAY, x + CW - 8, y + 5.5, "Click two flasks, then mix them.  Wisdom raises the chance.", 0.6);
 		Rule(x + 4, y + 17, CW - 8);
-		// the eleven flasks
-		double fw = 35;
-		double fx0 = x + (CW - fw * 11) / 2.;
-		for (int f = 0; f < 11; f++)
+		// the flasks (as many as the data has: 12 in Wrath of Cronos 7.0.1)
+		int nf = s.flCount;
+		double fw = min(35., (CW - 8) / nf);
+		double fx0 = x + (CW - fw * nf) / 2.;
+		for (int f = 0; f < nf; f++)
 		{
 			double fx = fx0 + f * fw;
 			int have = mo.CountInv(s.flItem[f]);
@@ -758,7 +760,7 @@ class WoCoDCharMenu : WoCoDWindow
 		String na = flaskA >= 0 ? s.flName[flaskA] : "?", nb = flaskB >= 0 ? s.flName[flaskB] : "?";
 		Text(SmallFont, Font.CR_WHITE, x + 12, my0 + 2, na .. " + " .. nb, 0.75, true);
 		int chance = 0, res = -1;
-		if (flaskA >= 0 && flaskB >= 0) { chance = s.flChance[flaskA * 11 + flaskB]; res = s.flMix[flaskA * 11 + flaskB]; }
+		if (flaskA >= 0 && flaskB >= 0) { chance = s.flChance[flaskA * nf + flaskB]; res = s.flMix[flaskA * nf + flaskB]; }
 		bool enough = flaskA >= 0 && flaskB >= 0 && mo.CountInv(s.flItem[flaskA]) >= (flaskA == flaskB ? 2 : 1) && mo.CountInv(s.flItem[flaskB]) >= 1;
 		String outTxt = "";
 		if (flaskA >= 0 && flaskB >= 0)
@@ -775,10 +777,10 @@ class WoCoDCharMenu : WoCoDWindow
 		Text(SmallFont, Font.CR_GOLD, x + 8, ry0 - 1, "Recipes", 0.65, true);
 		double cellW = 56, cellH = 11.4;
 		int n = 0;
-		for (int a = 0; a < 11; a++)
-			for (int b = a; b < 11; b++)
+		for (int a = 0; a < nf; a++)
+			for (int b = a; b < nf; b++)
 			{
-				int c = s.flChance[a * 11 + b];
+				int c = s.flChance[a * nf + b];
 				if (c <= 0) continue;
 				int col = n % 7, row = n / 7;
 				if (row > 3) continue;
@@ -791,10 +793,10 @@ class WoCoDCharMenu : WoCoDWindow
 				Text(SmallFont, Font.CR_GRAY, rx + 8.5, ry + 1.5, "+", 0.5);
 				Pic(Tex(s.flIcon[b]), rx + 17, ry + 5, 7, 10.5);
 				Text(SmallFont, Font.CR_GRAY, rx + 22, ry + 1.5, "=", 0.5);
-				Pic(Tex(s.flIcon[s.flMix[a * 11 + b]]), rx + 31, ry + 5, 7, 10.5);
+				Pic(Tex(s.flIcon[s.flMix[a * nf + b]]), rx + 31, ry + 5, 7, 10.5);
 				Text(SmallFont, c >= 50 ? Font.CR_GREEN : (c >= 25 ? Font.CR_YELLOW : Font.CR_ORANGE), rx + 37, ry + 1.5, String.Format("%d%%", c), 0.5);
-				Hit(rx - 1, ry - 0.5, cellW - 1, cellH, ID_RECIPE, a * 11 + b);
-				if (over) { tipTitle = String.Format("%s + %s", s.flName[a], s.flName[b]); tipText = String.Format("Makes a %s flask, %d%% chance (Wisdom helps). Click to pick these two.", s.flName[s.flMix[a * 11 + b]], c); }
+				Hit(rx - 1, ry - 0.5, cellW - 1, cellH, ID_RECIPE, a * nf + b);
+				if (over) { tipTitle = String.Format("%s + %s", s.flName[a], s.flName[b]); tipText = String.Format("Makes a %s flask, %d%% chance (Wisdom helps). Click to pick these two.", s.flName[s.flMix[a * nf + b]], c); }
 				n++;
 			}
 	}
