@@ -26,9 +26,9 @@ Released under the MIT licence (see `LICENSE`), with one exception: the voice re
 | Documentation | `README.md`, `docs\`, `CREDITS.md`, this file |
 | **Voice recordings** | `voice\*.ogg` (Prwockle's own recordings; all rights reserved) |
 
-## 3. Included, but derived from the base mods: the permission of their authors is not documented
+## 3. Included, but derived from the base mods
 
-These are needed for the mod to build, so they are in the package, but they contain or are generated from the base mods' own code or text. They remain their authors' work and are **not** covered by the MIT licence. Attempts were made to contact the authors. **Any of these files will be removed at its author's request:** write to perrowack@pm.me or open an issue.
+These are needed for the mod to build, so they are in the package, but they contain or are generated from the base mods' own code or text. They remain their authors' work and are **not** covered by the MIT licence. ElPoder36 has given this project the green light. **Any of these files will be removed at its author's request:** write to perrowack@pm.me or open an issue.
 
 * **Edited copies of 20 files of Wrath of Cronos / Cult of Despair** in `overlay\`: `DECORATE.txt`, `GAMEINFO.txt`, `MAPINFO`, `MENUDEF.txt`, `ZscriptProyects\SpotZs.zs`, `Decorate.dir\Decoration\Decorations`, `Decorate.dir\Decoration\NPCs` and thirteen `Decorate.dir\Monster\*.txt` files.
 * **`overlay\MAPINFO.cod`**: an edited copy of Cult of Despair's map definitions.
