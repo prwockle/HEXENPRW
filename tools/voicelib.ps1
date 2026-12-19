@@ -107,6 +107,7 @@ function Update-Dialogue([string]$text, [scriptblock]$voiceFor, [scriptblock]$na
 #   SNDINFO.voice      a sound called  vo/<id>  for every recorded file
 #   VillageVoice.wad   MAP10 of Cult of Despair (Everwinter Village) with   voice = "vo/<id>";   added to every page that has a recording; it loads after the original wad and takes its place.
 #   CaveVoice.wad      the same for MAP08 (the Merchant Cave): only Aaladorn (cave_soldier_N before his quest, cave_soldier_reward_N after it), the Monk and Arabelle (cave_monk_N, cave_arabelle_N).
+#   SkullyVoice22.wad, SkullyVoice01.wad   the same for Skully Bonefield's two maps: MAP22 (the cave: skully_cave_N) and MAP01 (three meetings: skully_field1_N, skully_field2_N, skully_field3_N); each only when one of its lines is recorded.
 #                      (the villagers' conversations are Strife-style dialogue scripts inside the map, which the engine already knows how to voice; a page with no recording gets nothing added.)
 # The merchants are played by Shop.zs, which asks for  vo/street_*  and  vo/ettin_*  (nothing happens for a sound that does not exist), and the three welcomes of the Merchant Cave (vo/cave_welcome_1..3) from the merchants who stand there.
 $script:VoiceExt = @('.wav', '.ogg', '.flac', '.mp3')
@@ -121,6 +122,15 @@ $script:VillageMap = 'MAP10'
 $script:CaveMap = 'MAP08'
 $script:CaveNpc = @{ 'villager11' = 'cave_soldier'; 'villager14' = 'cave_soldier_reward'; 'villager19' = 'cave_monk'; 'femalewitch' = 'cave_arabelle' }   # (Villager14 = the same soldier after the quest: the map swaps Villager11 for Villager14)
 $script:CaveNpcOrder = @('Villager11', 'Villager14', 'Villager19', 'FemaleWitch')
+# Skully Bonefield, the talking skull: the cave where you free him (MAP22) and the three meetings with him in MAP01 (a different actor class for each meeting). Map|actor class (lower case) -> the start of the file names.
+$script:SkullyMaps = @('MAP22', 'MAP01')
+$script:SkullyNpc = @{ 'MAP22|skullybonefield' = 'skully_cave'; 'MAP01|skullybonefield' = 'skully_field1'; 'MAP01|skullybonefield02' = 'skully_field2'; 'MAP01|skullybonefield03' = 'skully_field3' }
+$script:SkullyHeads = [ordered]@{
+  'skully_cave'   = 'The cave (map 22): you set him free'
+  'skully_field1' = 'Spaurus Field (map 1), first meeting: he sends you to the Swamp Temple for the Flame Mask'
+  'skully_field2' = 'Spaurus Field (map 1), second meeting: you have the Flame Mask'
+  'skully_field3' = 'Spaurus Field (map 1), third meeting: the fortress'
+}
 
 # tools\npc-names.txt: the names shown over the conversations -> hashtable 'MAP10|villager01' = 'Geddin' (map upper case, actor class lower case)
 $script:NpcNames = @{}
@@ -195,6 +205,24 @@ function Get-CavePages([byte[]]$codWad) {
   $out
 }
 
+# every spoken page of Skully Bonefield: Id (skully_cave_1), Map, Actor, Page, Speaker, Text, Reply
+function Get-SkullyPages([byte[]]$codWad) {
+  $out = @()
+  foreach ($map in $script:SkullyMaps) {
+    $lumps = Get-MapLumps $codWad $map
+    $d = $lumps | Where-Object { $_.Name -eq 'DIALOGUE' } | Select-Object -First 1
+    $r = Update-Dialogue ([Text.Encoding]::GetEncoding(28591).GetString($d.Data)) { $null }
+    foreach ($p in $r.Pages) {
+      $pre = $script:SkullyNpc[$map + '|' + $p.Actor.ToLower()]
+      if (-not $pre) { continue }
+      $p | Add-Member -NotePropertyName Id -NotePropertyValue ($pre + '_' + $p.Page)
+      $p | Add-Member -NotePropertyName Map -NotePropertyValue $map
+      $out += $p
+    }
+  }
+  $out
+}
+
 # a copy of one map of the Cult of Despair wad (all its lumps) in which only the DIALOGUE lump is changed: $voiceFor { param($actor, $page) } gives the sound for a page (see Update-Dialogue)
 function Write-VoiceWad([byte[]]$wad, [string]$map, [scriptblock]$voiceFor, [string]$file, [scriptblock]$nameFor = $null) {
   $latin = [Text.Encoding]::GetEncoding(28591)
@@ -260,6 +288,14 @@ function Get-VoicePlan([string]$root, [string]$codPk3, [string]$tmp, [string]$vo
     $wf = Join-Path $tmp 'CaveVoice.wad'
     Write-VoiceWad $wad $script:CaveMap { param($a, $p) $pre = $script:CaveNpc[$a.ToLower()]; if ($pre -and $rec.ContainsKey($pre + '_' + $p)) { 'vo/' + $pre + '_' + $p } } $wf { param($a) $script:NpcNames[$script:CaveMap + '|' + $a.ToLower()] }
     $out += [pscustomobject]@{ Path = 'CaveVoice.wad'; File = $wf }
+  }
+  # Skully Bonefield: a patched copy of each map he talks in (SkullyVoice22.wad, SkullyVoice01.wad), only when one of his lines is recorded
+  foreach ($map in $script:SkullyMaps) {
+    $nSk = @(Get-SkullyPages $wad | Where-Object { $_.Map -eq $map -and $rec.ContainsKey($_.Id) }).Count
+    if ($nSk -eq 0) { continue }
+    $wf = Join-Path $tmp ('SkullyVoice' + $map.Substring(3) + '.wad')
+    Write-VoiceWad $wad $map { param($a, $p) $pre = $script:SkullyNpc[$map + '|' + $a.ToLower()]; if ($pre -and $rec.ContainsKey($pre + '_' + $p)) { 'vo/' + $pre + '_' + $p } } $wf
+    $out += [pscustomobject]@{ Path = ('SkullyVoice' + $map.Substring(3) + '.wad'); File = $wf }
   }
   $out
 }

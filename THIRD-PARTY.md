@@ -17,7 +17,7 @@ This is an inventory, not legal advice. Where it says *no terms found*, that mea
 
 | What | Author / owner | Why it is in the zip |
 |---|---|---|
-| `upstream\woc_v7.0.1HexHer.pk3` Wrath of Cronos 7.0.1 | Thetis (original), ElPoder36 (version 7) | ElPoder36, who maintains these versions, told us they are freely distributable (apart from `HEXEN.WAD`) and suggested shipping them with the mod. The mod also contains art and sound from commercial games; his statement is what this inclusion rests on |
+| `upstream\woc_v7.1.0HexHer.pk3` Wrath of Cronos 7.1.0 | Thetis (original), ElPoder36 (version 7) | ElPoder36, who maintains these versions, told us they are freely distributable (apart from `HEXEN.WAD`) and suggested shipping them with the mod. The mod also contains art and sound from commercial games; his statement is what this inclusion rests on |
 | `upstream\CultofDespairWOC4.1.pk3` Cult of Despair 4.1 for WoC 7 | Onox792 (campaign), ElPoder36 (WoC 7 version) | same; its own `CREDITS.txt` credits many sources |
 
 These two files are copied unchanged (the release script checks their SHA-256), are **not** covered by the MIT licence and remain their authors' work. The setup only reads them. If an author asks for them to be taken out of the download, they will be: write to perrowack@pm.me or open an issue.

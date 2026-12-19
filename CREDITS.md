@@ -13,7 +13,7 @@ The original files in `upstream\` are never touched: all of it is carried on top
 | What | By | Notes |
 |---|---|---|
 | **Wrath of Cronos** (the RPG overhaul of Hexen: classes, skills, items, monsters, alchemy, the shop) | **Thetis** (the original developer; some forum posts and Cult of Despair's own credits spell the name "Tethis") | the original mod (community posts give 3.1.4 as the last version Thetis released) |
-| **Wrath of Cronos 7.0.1** (the updated version of Wrath of Cronos that this mod uses: `woc_v7.0.1HexHer.pk3`) | **ElPoder36** | the version everything here is built on |
+| **Wrath of Cronos 7.1.0** (the updated version of Wrath of Cronos that this mod uses: `woc_v7.1.0HexHer.pk3`) | **ElPoder36** | the version everything here is built on |
 | **Cult of Despair** (the campaign: 31 maps, Everwinter Village to the Wasteland and the Dark Patriarchs) | **Onox792** | made by Onox792; needs Wrath of Cronos; see its own credits below |
 | **Cult of Despair 4.1 for Wrath of Cronos 7** (the version this mod uses: `CultofDespairWOC4.1.pk3`) | **ElPoder36** | the version of Cult of Despair this mod is built on, adapted to the updated Wrath of Cronos |
 

@@ -25,7 +25,7 @@
 param(
   [ValidateSet('Code', 'Assets', 'Single', 'Compat')][string]$Mode = 'Code',
   [string]$Upstream = (Join-Path $PSScriptRoot 'upstream'),   # where the original WoC and CoD pk3s live
-  [string]$Woc = 'woc_v7.0.1HexHer.pk3',
+  [string]$Woc = 'woc_v7.1.0HexHer.pk3',
   [string]$Cod = 'CultofDespairWOC4.1.pk3',
   [string]$OutDir = (Join-Path $PSScriptRoot 'dist'),
   [string]$VoiceDir = (Join-Path $PSScriptRoot 'voice'),      # where the voice recordings are
@@ -38,7 +38,7 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 $sw = [Diagnostics.Stopwatch]::StartNew()
 
 function Resolve-Pk3($p) { if ([IO.Path]::IsPathRooted($p)) { $p } else { Join-Path $Upstream $p } }
-function Test-Asset([string]$path) { $path -match '^(Sprites|Sounds|Graphics|Music|Textures|models|Former HuD|patches)/' -or ($path -match '\.wad$' -and $path -notmatch '^(VillageVoice|CaveVoice)\.wad$') }   # (those two are small and change with the recordings: they go with the code)
+function Test-Asset([string]$path) { $path -match '^(Sprites|Sounds|Graphics|Music|Textures|models|Former HuD|patches)/' -or ($path -match '\.wad$' -and $path -notmatch '^(VillageVoice|CaveVoice|SkullyVoice\d+)\.wad$') }   # (those are small and change with the recordings: they go with the code)
 function Get-Method([string]$path) {
   if ($path -match '\.(png|jpg|jpeg|ogg|mp3|flac|wad|mpeg|mid|mus)$') { [IO.Compression.CompressionLevel]::NoCompression }
   elseif ($path -match '\.wav$') { [IO.Compression.CompressionLevel]::Fastest }
@@ -121,6 +121,11 @@ if ($Mode -ne 'Compat' -and $plan.Contains('cvarinfo')) {
   if ($ci.Entry) { $s = $ci.Entry.Open(); $ms = New-Object IO.MemoryStream; $s.CopyTo($ms); $s.Dispose(); $txt = $latin.GetString($ms.ToArray()) } else { $txt = [IO.File]::ReadAllText($ci.File, $latin) }
   $rx = '(?m)^([ \t]*)server([ \t]+noarchive[ \t]+string[ \t]+WOC_(?:HEALTHNUMBERS|NAMETAGS)\d+\b)'
   $found = [regex]::Matches($txt, $rx).Count
+  # experience loss on death: Wrath of Cronos takes a third of the level's progress at every death by default ("server int WoC_ExpDeath = 1"; 0 = off, 2 = a third of a whole level).
+  # A new game starts with it off (the host can switch it on in the options menu; a value somebody has already saved in their settings file stays).
+  $expRx = '(?m)^([ \t]*server[ \t]+int[ \t]+WoC_ExpDeath[ \t]*=[ \t]*)1([ \t]*;)'
+  if ([regex]::Matches($txt, $expRx).Count -eq 1) { $txt = [regex]::Replace($txt, $expRx, '${1}0${2}'); Write-Host 'WoC_ExpDeath: default 0 (no experience loss on death)' }
+  else { Write-Warning 'CVARINFO: the WoC_ExpDeath line (default 1) was not found; experience loss on death stays on by default' }
   if ($found -eq 0) { Write-Warning 'CVARINFO: the WOC_HEALTHNUMBERS / WOC_NAMETAGS lines were not found; co-op games will print their changes on screen' }
   else {
     $cd = Join-Path $env:TEMP 'woccod_cvars'; New-Item -ItemType Directory $cd -Force | Out-Null

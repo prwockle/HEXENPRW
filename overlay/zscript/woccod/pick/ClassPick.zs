@@ -59,6 +59,59 @@ class WoCoDClassPickHandler : EventHandler
 	Array<int> carryPlayer;              // keys and puzzle items on their way to a new body
 	Array<class<Inventory> > carryType;
 	Array<int> carryAmount;
+	Array<Name> markName;                // what marks a class: its start weapons, Wrath of Cronos' class marker, the Shapeshifter's ledger...
+	Array<int> markOwner;                // ...and the place in the class list of the class it belongs to
+	bool marksBuilt;
+
+	// does class cls hand out item nm when a character of it is built?
+	static bool GivesAtStart(class<PlayerPawn> cls, Name nm)
+	{
+		for (DropItem di = GetDefaultByType(cls).GetDropItems(); di; di = di.Next) if (di.Name == nm) return true;
+		return false;
+	}
+
+	void BuildMarks()
+	{
+		marksBuilt = true;
+		for (int c = 0; c < PlayerClasses.Size(); c++)
+		{
+			class<PlayerPawn> pc = (class<PlayerPawn>)(PlayerClasses[c].Type);
+			if (!pc) continue;
+			for (DropItem di = GetDefaultByType(pc).GetDropItems(); di; di = di.Next)
+			{
+				Name nm = di.Name;
+				class<Inventory> ic = (class<Inventory>)(nm);
+				if (!ic) continue;
+				if ((class<Weapon>)(ic) != null || nm == 'ShapeLedger' || nm == 'ImAFighter' || nm == 'ImACleric' || nm == 'ImAMage' || nm == 'ImAHunter' || nm == 'ImAWarlock' || nm == 'ImAnAssassin') { markName.Push(nm); markOwner.Push(c); }
+			}
+		}
+	}
+
+	// A body carries the marks of its own class only. The engine breaks that in one case (see the top of this file): a player who is dead when the level changes is built again as
+	// the class the game was started with and handed that class's start items (and a body of the Shapeshifter class puts its ledger back by itself); when that character is then
+	// changed to the class they picked, the things stay: a Cleric with the Shapeshifter's menu, a Shapeshifter that Wrath of Cronos takes for a Fighter. Anything that marks
+	// another class and that this one does not hand out itself is taken away (it can only be a left-over: weapons are of one class each).
+	void Scrub(int p)
+	{
+		let mo = players[p].mo;
+		// (not while morphed: the body is then a pig or a chicken with the character's things on it, and they must come back with the character)
+		if (!mo || !players[p].cls || players[p].morphtics != 0 || mo.Alternative) return;
+		if (!marksBuilt) BuildMarks();
+		class<Actor> mine = players[p].cls;
+		Array<Inventory> gone;
+		for (Inventory it = mo.Inv; it; it = it.Inv)
+		{
+			Name nm = it.GetClassName();
+			for (int i = 0; i < markName.Size(); i++)
+			{
+				if (markName[i] != nm) continue;
+				class<PlayerPawn> owner = (class<PlayerPawn>)(PlayerClasses[markOwner[i]].Type);
+				if (owner != mine && !GivesAtStart((class<PlayerPawn>)(mine), nm)) gone.Push(it);
+				break;
+			}
+		}
+		for (int i = 0; i < gone.Size(); i++) mo.TakeInventory(gone[i].GetClass(), 0x7FFFFFFF);
+	}
 
 	// a character that may still change class: level 1 (or the lowest level the host's WoC_MinLevel allows)
 	clearscope static bool Fresh(Actor mo)
@@ -219,9 +272,14 @@ class WoCoDClassPickHandler : EventHandler
 			if (leftover[p]) { Settle(p); continue; }           // (nothing to do until the new body has arrived)
 			// has the engine put a picked player back into the starting class? (see the top of this file)
 			int n = mo.CountInv("WoCoDClassChoice") - 1;
-			if (n < 0 || n >= PlayerClasses.Size() || mo.health <= 0 || players[p].morphtics != 0 || mo.Alternative) continue;
-			class<PlayerPawn> want = (class<PlayerPawn>)(PlayerClasses[n].Type);
-			if (want && players[p].cls != want) Swap(p, want, n, PST_REBORN);
+			class<PlayerPawn> want = (n >= 0 && n < PlayerClasses.Size()) ? (class<PlayerPawn>)(PlayerClasses[n].Type) : null;
+			if (want && players[p].cls != want)
+			{
+				if (mo.health > 0 && players[p].morphtics == 0 && !mo.Alternative) Swap(p, want, n, PST_REBORN);
+				continue;
+			}
+			// (only once the body is of the class it is meant to be: until then what it carries is not its own either)
+			if (mo.health > 0 && players[p].morphtics == 0 && !mo.Alternative && ((level.time + p) & 3) == 0) Scrub(p);
 		}
 	}
 

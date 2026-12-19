@@ -732,7 +732,7 @@ class WoCoDCharMenu : WoCoDWindow
 		Text(SmallFont, Font.CR_GOLD, x + 8, y + 4, "Alchemy", 0.9, true);
 		TextR(SmallFont, Font.CR_GRAY, x + CW - 8, y + 5.5, "Click two flasks, then mix them.  Wisdom raises the chance.", 0.6);
 		Rule(x + 4, y + 17, CW - 8);
-		// the flasks (as many as the data has: 12 in Wrath of Cronos 7.0.1)
+		// the flasks (as many as the data has: 12 in Wrath of Cronos 7.1.0)
 		int nf = s.flCount;
 		double fw = min(35., (CW - 8) / nf);
 		double fx0 = x + (CW - fw * nf) / 2.;

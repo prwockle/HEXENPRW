@@ -26,7 +26,7 @@ function Step([string]$m) { Write-Host ''; Write-Host "== $m" -ForegroundColor C
 function Stop-Here([string]$m) { Write-Host ''; Write-Host $m -ForegroundColor Yellow; Write-Host ''; exit 1 }
 
 $known = @(
-  @{ Name = 'woc_v7.0.1HexHer.pk3';             Sha = 'DD393075A2B83137639F2EA834074431C9BFCDCCF1A01668B49EDBE4EADFBDDB'; Need = $true;  What = 'Wrath of Cronos 7.0.1' },
+  @{ Name = 'woc_v7.1.0HexHer.pk3';             Sha = '58440590545785A273283DD1EFB91E10633BAAC8DA3D6AD647A006E99A3116FC'; Need = $true;  What = 'Wrath of Cronos 7.1.0' },
   @{ Name = 'CultofDespairWOC4.1.pk3';          Sha = '68F97D8D10555BC5BA7452867470DBFE68A3E096B1B03E40016382C585B3750D'; Need = $true;  What = 'Cult of Despair 4.1 for WoC 7' },
   @{ Name = 'Windows-UZDoom-Release-x86_64.zip'; Sha = '3A41131845415BC4BB5474F8DE301A77736BD858E2AB489926325A2675E8263F'; Need = $false; What = 'UZDoom 5.0.3 (the official release zip; downloaded for you if it is not here)' },
   @{ Name = 'HEXEN.WAD';                        Sha = 'F74B857076B3FFE2597D0E05BDECC687496E6E8A9582D7A47DB681E0E78E4001'; Need = $false; What = 'Hexen (needed here or in uzdoom\)' },

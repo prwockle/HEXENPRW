@@ -38,7 +38,10 @@ param(
   [int]$PadSlot = -1,                           # (with -DrivePad) which XInput slot player 2 listens to; default: the virtual pad's slot. Give another slot to check that an unassigned pad moves nobody
   [int]$Fps = 60,
   [int]$TimeoutSec = 150,
-  [string]$UZDir, [string[]]$Files
+  [string]$UZDir, [string[]]$Files,
+  [string]$IniDir,                             # another folder for the players' inis and logs (default: local4\)
+  [string[]]$ExtraArgs = @(),                  # more engine arguments for every window
+  [switch]$NoFocus                             # do not give player 1's window the focus
 )
 $root = Split-Path -Parent $PSScriptRoot
 if (-not $UZDir) { $UZDir = Join-Path $root 'uzdoom' }
@@ -315,7 +318,7 @@ if (Test-Path $probePk) { Remove-Item $probePk -Force }
 [IO.Compression.ZipFile]::CreateFromDirectory($tmp, $probePk)
 
 # ---- one ini and one log per player ----------------------------------------------------------------------------------------
-if ($Test) { $iniDir = Join-Path $root 'logs\local4test' } else { $iniDir = Join-Path $root 'local4' }
+if (-not $IniDir) { if ($Test) { $IniDir = Join-Path $root 'logs\local4test' } else { $IniDir = Join-Path $root 'local4' } }
 $logDir = Join-Path $iniDir 'logs'
 New-Item -ItemType Directory -Path $logDir -Force | Out-Null
 $seed = Join-Path $env:USERPROFILE 'Documents\My Games\UZDoom\uzdoom.ini'
@@ -352,6 +355,7 @@ for ($i = 0; $i -lt $Players; $i++) {
   if ($i -gt 0) { $a += @('+snd_musicvolume', $(if ($MusicAll) { Get-MusicVolume } else { '0' })) }
   $mapArg = if ($Map) { $Map } elseif ($Test) { 'MAP01' } else { '' }
   if ($i -eq 0 -and $mapArg) { $a += @('+map', $mapArg) }
+  $a += $ExtraArgs
   $lg = Join-Path $logDir ("p{0}.log" -f ($i + 1)); $logs += $lg
   if (Test-Path $lg) { Move-Item $lg (Join-Path $logDir ("p{0}.prev.log" -f ($i + 1))) -Force }
   try { $procs += Start-Process "$UZDir\uzdoom.exe" -WorkingDirectory $UZDir -ArgumentList (ConvertTo-ArgList $a) -RedirectStandardOutput $lg -RedirectStandardError "$lg.err" -PassThru -ErrorAction Stop }
@@ -380,7 +384,7 @@ while ($sw.Elapsed.TotalSeconds -lt 60 -and @($rounds | Where-Object { $_ -lt 3 
   Start-Sleep -Seconds 3
 }
 $procs[0].Refresh(); $hostWindow = $procs[0].MainWindowHandle
-if (-not $Test -and $hostWindow -ne [IntPtr]::Zero) { Focus-Window $hostWindow }
+if (-not $Test -and -not $NoFocus -and $hostWindow -ne [IntPtr]::Zero) { Focus-Window $hostWindow }
 
 if (-not $Test) {
   # This console must not cover a tile: it hides itself now. To close everything, quit the game in the HOST window (player 1): Esc, Quit Game. When the host's window is gone, every other window closes with it.

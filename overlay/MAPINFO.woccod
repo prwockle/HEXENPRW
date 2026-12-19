@@ -1,4 +1,4 @@
 GameInfo
 {
-	AddEventHandlers = "WoCoDHandler", "ShapeRegistry", "ShapeHandler", "ShapeUI", "EquipHandler", "EquipUI", "WoCoDChainHandler", "WoCoDEggHandler", "CharDataStore", "CharHandler", "CharUI", "ShopDataStore", "ShopHandler", "ShopUI", "WoCoDClassPickHandler", "WoCoDClassPickUI"
+	AddEventHandlers = "WoCoDHandler", "ShapeRegistry", "ShapeHandler", "ShapeUI", "EquipHandler", "EquipUI", "WoCoDChainHandler", "WoCoDEggHandler", "CharDataStore", "CharHandler", "CharUI", "ShopDataStore", "ShopHandler", "ShopUI", "WoCoDClassPickHandler", "WoCoDClassPickUI", "WoCoDQuestShare"
 }

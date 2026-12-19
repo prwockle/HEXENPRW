@@ -381,6 +381,7 @@ class ShapeshifterPlayer : PlayerPawn
 		if (cd2 > 0) cd2--;
 		if (msgCD > 0) msgCD--;
 		if ((level.time & 31) == 0) { ApplyManaCaps(); ApplyArmorCaps(); }
+		if ((level.time & 15) == 7) DropForeignWeapons();
 		if (painCD > 0) painCD--;
 
 		// missile volleys (Bishop)
@@ -493,8 +494,61 @@ class ShapeshifterPlayer : PlayerPawn
 	override void Die(Actor source, Actor inflictor, int dmgflags, Name MeansOfDeath)
 	{
 		if (ShapeTorn()) return;
+		// a real death (a human's) ends the wait for a new shape: the ledger outlives death in co-op, so the time that was left would be there after the respawn
+		let led = Ledger();
+		if (led) led.reshapeCD = 0;
 		Super.Die(source, inflictor, dmgflags, MeansOfDeath);
 		if (!criedDeath) { ShapeCry(true); criedDeath = true; }
+	}
+
+	// ---- no weapons -----------------------------------------------------------------------------------------------
+	// A Shapeshifter fights with the shape's own attacks and never carries a weapon. Wrath of Cronos' weapon pickups (WoCSlotPickup and its drops, which replace every weapon of
+	// Hexen, Heretic, Doom and Strife) hand out "the weapon of your class" through a script that does not know this class: it counted the player as class -1 and gave whatever
+	// lay in memory before its table, and that weapon could not be put away again. So everything that is a weapon is refused here, whoever offers it (a pickup on the floor stays
+	// there for the others; a script's gift is turned down).
+	bool wpnLooked;
+	class<Actor> wpnBase;      // Wrath of Cronos' DECORATE weapon pickup (looked up by name: it is not known when this file is compiled)
+	int nextWpnMsg;
+
+	bool IsForeignWeapon(Inventory item)
+	{
+		if (!item || item is "ShapeFormWeapon") return false;
+		if (item is "Weapon" || item is "WeaponPiece") return true;
+		if (!wpnLooked)
+		{
+			wpnLooked = true;
+			String nm = "WoCSlotPickup";
+			wpnBase = (class<Actor>)(nm);
+		}
+		return wpnBase && item is wpnBase;
+	}
+
+	override bool CanReceive(Inventory item)
+	{
+		if (IsForeignWeapon(item))
+		{
+			if (player && !(player.cheats & CF_PREDICTING) && level.time >= nextWpnMsg)
+			{
+				A_Print("A Shapeshifter fights with its shape, not with weapons.", 2);
+				nextWpnMsg = level.time + 105;
+			}
+			return false;
+		}
+		return Super.CanReceive(item);
+	}
+
+	// ... and a weapon that got in some other way (a character carried over from another class) is put away at once
+	void DropForeignWeapons()
+	{
+		// a Shapeshifter body that is only standing in for the class the player picked (the engine's wrong respawn, see ClassPick.zs) is about to be changed: what it carries is not its own
+		int pick = CountInv("WoCoDClassChoice") - 1;
+		if (pick >= 0 && pick < PlayerClasses.Size() && PlayerClasses[pick].Type && PlayerClasses[pick].Type.GetClassName() != GetClassName()) return;
+		Array<Inventory> gone;
+		for (Inventory it = Inv; it; it = it.Inv) if (IsForeignWeapon(it)) gone.Push(it);
+		if (gone.Size() == 0) return;
+		for (int i = 0; i < gone.Size(); i++) { RemoveInventory(gone[i]); gone[i].Destroy(); }
+		let ws = FindInventory("ShapeFormWeapon");
+		if (ws && player) player.PendingWeapon = Weapon(ws);
 	}
 
 	// ---- armour ---------------------------------------------------------------------------------------------------

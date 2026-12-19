@@ -4,9 +4,9 @@ Put the original files here. They are never modified: the build only reads them.
 source code on GitHub, where this folder starts empty.)
 
 REQUIRED
-  woc_v7.0.1HexHer.pk3                   110,445,013 bytes   (Wrath of Cronos 7.0.1: Thetis, ElPoder36)
-      https://www.moddb.com/mods/wrath-of-cronos-hard-unofficial-version/downloads/cultofdespairwoc41
-      SHA-256 DD393075A2B83137639F2EA834074431C9BFCDCCF1A01668B49EDBE4EADFBDDB
+  woc_v7.1.0HexHer.pk3                   110,296,174 bytes   (Wrath of Cronos 7.1.0: Thetis, ElPoder36)
+      https://www.moddb.com/mods/wrath-of-cronos-hard-unofficial-version/downloads
+      SHA-256 58440590545785A273283DD1EFB91E10633BAAC8DA3D6AD647A006E99A3116FC
   CultofDespairWOC4.1.pk3                244,387,398 bytes   (Cult of Despair 4.1 for WoC 7: Onox792, ElPoder36)
       https://www.moddb.com/mods/wrath-of-cronos-hard-unofficial-version/downloads/cultofdespairwoc41
       SHA-256 68F97D8D10555BC5BA7452867470DBFE68A3E096B1B03E40016382C585B3750D
@@ -37,4 +37,4 @@ OPTIONAL
       SHA-256 5E701C806A8D3A03700F7FEF97B7AD62D0AED50FD240DFAC26CDF39AC3D0A8D5
 
 These are the versions the mod was built and tested with. Another version may work or may not: setup.ps1 compares the checksums and warns, then carries on.
-To check a file yourself:  Get-FileHash .\upstream\woc_v7.0.1HexHer.pk3
+To check a file yourself:  Get-FileHash .\upstream\woc_v7.1.0HexHer.pk3

@@ -1,6 +1,6 @@
 # ***<img src="screenshots/banner.png">***
 
-# ***HEXEN PRWOCKLE v1.1***
+# ***HEXEN PRWOCKLE v1.2***
 
 ### ***WRATH OF CRONOS V7 + CULT OF DESPAIR V4***
 
@@ -58,7 +58,7 @@ Three skill trees of its own (Shape Mastery to Shape Intensity, Method Acting to
 
 ***\_\_\_\_\_INSTALL / HOW TO PLAY***
 
-Download the latest release (the .zip) and unzip it somewhere you can write to (not *Program Files*). It already holds ElPoder36's Wrath of Cronos 7.0.1 and Cult of Despair 4.1 in its /upstream folder, included unchanged with his permission. A one-time setup builds the playable mod from them on your PC. Your original files are only read, never changed.
+Download the latest release (the .zip) and unzip it somewhere you can write to (not *Program Files*). It already holds ElPoder36's Wrath of Cronos 7.1.0 and Cult of Despair 4.1 in its /upstream folder, included unchanged with his permission. A one-time setup builds the playable mod from them on your PC. Your original files are only read, never changed.
 
 
 
@@ -68,7 +68,7 @@ To play this mod, you only need to add:
 
 Then run **Setup.bat** (once; it takes a few minutes, and it downloads the [UZDoom 5.0.3](https://github.com/UZDoom/UZDoom/releases/tag/5.0.3) engine for you and checks it), then just run the **HEXENPRW Launcher** to play!
 
-If you downloaded the source code from GitHub instead of the release, the /upstream folder starts empty: [upstream/README.txt](upstream/README.txt) lists the files to put there, including ElPoder36's [CultofDespairWOC4.1.pk3](https://www.moddb.com/mods/wrath-of-cronos-hard-unofficial-version/downloads/cultofdespairwoc41) and [woc\_v7.0.1HexHer.pk3](https://www.moddb.com/mods/wrath-of-cronos-hard-unofficial-version/downloads/cultofdespairwoc41).
+If you downloaded the source code from GitHub instead of the release, the /upstream folder starts empty: [upstream/README.txt](upstream/README.txt) lists the files to put there, including ElPoder36's [CultofDespairWOC4.1.pk3](https://www.moddb.com/mods/wrath-of-cronos-hard-unofficial-version/downloads/cultofdespairwoc41) and [woc\_v7.1.0HexHer.pk3](https://www.moddb.com/mods/wrath-of-cronos-hard-unofficial-version/downloads).
 
 If Windows warns you about running a downloaded script, every script is in this repository for you to read. Windows only.
 
